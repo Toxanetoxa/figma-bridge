@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Using Figma Bridge with AI agents &amp; SDKs — Figma Bridge Cloud</title>
+<meta name="description" content="Instructions for AI agents and developers: use Figma Bridge Cloud via REST API, Python, TypeScript, curl or MCP. BYOK LLM, real Figma Plugin API execution, no Figma Dev Mode required." />
+<link rel="canonical" href="https://figma-bridge-cloud-app.fly.dev/docs/ai" />
+<link rel="alternate" type="text/markdown" href="/docs/ai.md" title="Markdown version" />
+<link rel="stylesheet" href="/styles.css" />
+<style>
+  .doc{max-width:920px;margin:0 auto;padding:26px 22px 70px;color:#DDD8D1;font-size:14.5px;line-height:1.7}
+  .doc h1{font-size:42px;margin:14px 0 14px}.doc h2{font-size:24px;margin:38px 0 12px;letter-spacing:-.02em}
+  .doc h3{font-size:16px;margin:24px 0 8px}.doc p{margin:10px 0;color:#C9C4BD}.doc ul{padding-left:20px;color:#C9C4BD}.doc li{margin:6px 0}
+  .doc a{color:var(--accent)}.doc code{background:#0b0b0f;border:1px solid var(--line);padding:2px 6px;border-radius:6px;color:var(--gold);font-size:12.5px}
+  .doc pre{background:#0b0b0f;border:1px solid var(--line);border-radius:12px;padding:15px 16px;overflow:auto;font:12px/1.6 ui-monospace,SFMono-Regular,monospace;color:#D6D0C8;margin:12px 0}
+  .doc pre code{background:none;border:0;padding:0;color:inherit}
+  .callout{border:1px solid rgba(76,195,138,.3);background:rgba(76,195,138,.07);color:#9DE5BF;border-radius:12px;padding:12px 15px;margin:18px 0;font-size:13px}
+  .tabbtns{display:flex;gap:6px;margin-top:14px}.tabbtns button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--muted);padding:6px 12px;border-radius:8px;font:600 12px var(--sans)}.tabbtns button.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+  .tabpane[hidden]{display:none}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:1px}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><img class="mark" src="/logo-mark.svg" width="30" height="30" alt="" /> Figma Bridge <span class="tag">Cloud</span></a><nav class="nav-links"><a href="/">Home</a><a href="/docs">Docs</a><a href="/openapi.json">OpenAPI</a><a href="/llms.txt">llms.txt</a><a href="https://github.com/Toxanetoxa/figma-bridge">GitHub</a></nav></header>
+<div class="doc">
+  <div class="eyebrow">Documentation · For AI agents &amp; SDKs</div>
+  <h1>Using Figma Bridge<br/>with AI agents &amp; SDKs</h1>
+  <p>Figma Bridge Cloud lets an LLM or AI agent execute real Figma Plugin API code inside a Figma Desktop file. You bring your own OpenAI-compatible model key (<b>BYOK</b>); we provide the hosted relay, API keys, screenshots and billing.</p>
+  <div class="callout"><b>No Figma Dev Mode required.</b> Works in the normal Figma editor with the standard plugin API. “Plugins → Development → Import plugin from manifest…” is only Figma’s local plugin import menu, not Dev Mode.</div>
+  <p>Raw Markdown version for agents: <a href="/docs/ai.md">/docs/ai.md</a> · OpenAPI: <a href="/openapi.json">/openapi.json</a> · LLM guide: <a href="/llms-full.txt">/llms-full.txt</a></p>
+
+  <h2>Before you start</h2>
+  <ol>
+    <li>Create an account and API key (<code>fb_live_...</code>) at <a href="/">figma-bridge-cloud-app.fly.dev</a>.</li>
+    <li>Install the Figma plugin: <a href="https://github.com/Toxanetoxa/figma-bridge/releases/download/v0.3.0/figma-bridge-plugin.zip">figma-bridge-plugin.zip</a>.</li>
+    <li>In Figma Desktop: <b>Plugins → Development → Import plugin from manifest…</b>, choose <code>manifest.json</code>, open <b>Figma Bridge</b>, select <b>Cloud</b>, paste your API key.</li>
+    <li>In the dashboard add LLM config: Base URL (e.g. <code>https://api.openai.com/v1</code>), model, API key.</li>
+    <li>Keep the plugin window open while commands run.</li>
+  </ol>
+
+  <h2>Option A — Dashboard / OpenAI-compatible LLM</h2>
+  <p>Set any OpenAI-compatible endpoint in the dashboard, then prompt in <b>Generate in Figma</b>. The server calls <code>${baseUrl}/chat/completions</code> with your key, extracts generated Figma Plugin API JavaScript, queues it for the plugin and returns the result + screenshot.</p>
+
+  <h2>Option B — MCP adapter (local / self-hosted)</h2>
+  <p><code>packages/bridge/dist/mcp.js</code> is a stdio MCP server with tools: <code>figma_health</code>, <code>figma_whoami</code>, <code>figma_page_info</code>, <code>figma_selection</code>, <code>figma_screenshot</code>, <code>figma_eval</code>, <code>figma_builtin</code>.</p>
+  <pre><code>{
+  "mcpServers": {
+    "figma-bridge": {
+      "command": "node",
+      "args": ["/absolute/path/to/figma-bridge/packages/bridge/dist/mcp.js"],
+      "env": { "FIGMA_BRIDGE_PORT": "3927" }
+    }
+  }
+}</code></pre>
+  <p>Local mode requires <code>figma-bridge start</code> and the plugin in <b>Local</b> mode (default port <code>3927</code>).</p>
+
+  <h2>Option C — REST API</h2>
+  <p>Base URL: <code>https://figma-bridge-cloud-app.fly.dev</code>. Auth header: <code>Authorization: Bearer fb_live_YOUR_KEY</code>.</p>
+  <div class="tabbtns"><button class="on" data-tab="py">Python</button><button data-tab="ts">TypeScript</button><button data-tab="curl">cURL</button></div>
+  <div class="tabpane" data-pane="py"><pre><code>import requests, time
+
+BASE = "https://figma-bridge-cloud-app.fly.dev"
+headers = {"Authorization": "Bearer fb_live_YOUR_KEY", "Content-Type": "application/json"}
+
+r = requests.post(f"{BASE}/api/commands", headers=headers, json={
+    "code": """
+      const frame = figma.createFrame();
+      frame.name = "Hello from Python";
+      frame.resize(420, 200);
+      figma.currentPage.appendChild(frame);
+      return { id: frame.id };
+    """
+}, timeout=30)
+cmd_id = r.json()["command"]["id"]
+
+for _ in range(60):
+    res = requests.get(f"{BASE}/api/commands/{cmd_id}", headers=headers, timeout=30).json()["command"]
+    if res["status"] in ("done", "error"):
+        print(res); break
+    time.sleep(1)</code></pre></div>
+  <div class="tabpane" data-pane="ts" hidden><pre><code>const BASE = "https://figma-bridge-cloud-app.fly.dev";
+const headers = { Authorization: "Bearer fb_live_YOUR_KEY", "Content-Type": "application/json" };
+
+async function runFigmaCommand(payload: { builtin?: string; code?: string; args?: object }) {
+  const queued = await fetch(`${BASE}/api/commands`, {
+    method: "POST", headers, body: JSON.stringify(payload),
+  }).then((r) => r.json());
+  const id = queued.command.id;
+  for (let i = 0; i &lt; 60; i++) {
+    await new Promise((r) =&gt; setTimeout(r, 1000));
+    const { command } = await fetch(`${BASE}/api/commands/${id}`, { headers }).then((r) =&gt; r.json());
+    if (command.status === "done" || command.status === "error") return command;
+  }
+  throw new Error("timeout waiting for Figma plugin");
+}
+
+console.log(await runFigmaCommand({ builtin: "screenshot", args: { nodeId: "0:1", scale: 1 } }));</code></pre></div>
+  <div class="tabpane" data-pane="curl" hidden><pre><code>curl -s -X POST https://figma-bridge-cloud-app.fly.dev/api/commands \
+  -H "Authorization: Bearer fb_live_YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"builtin":"whoami"}'
+
+# then read the result by id:
+curl -s https://figma-bridge-cloud-app.fly.dev/api/commands/COMMAND_ID \
+  -H "Authorization: Bearer fb_live_YOUR_KEY"</code></pre></div>
+
+  <h3>Session auth + one-shot AI generation</h3>
+  <pre><code>import requests
+s = requests.Session()
+s.post(f"{BASE}/api/auth/login", json={"email": "you@example.com", "password": "password"}, timeout=30)
+s.put(f"{BASE}/api/llm", json={"baseUrl": "https://api.openai.com/v1", "model": "gpt-4o-mini", "apiKey": "sk-..."}, timeout=30)
+gen = s.post(f"{BASE}/api/ai/generate", json={"prompt": "Create a dark pricing section with 3 cards"}, timeout=90).json()
+print(gen)  # {"commandId": "...", "code": "..."}</code></pre>
+
+  <h2>Prompt template for an AI agent</h2>
+  <pre><code>You are helping a user automate Figma through Figma Bridge Cloud (no Figma Dev Mode required).
+API base: https://figma-bridge-cloud-app.fly.dev
+Auth: Authorization: Bearer fb_live_...
+Important: the user's Figma Desktop plugin must be open in Cloud mode with this API key.
+To act in Figma: POST /api/commands with {"code": "&lt;async JS body using the figma global&gt;"} or {"builtin":"whoami"}.
+Then poll GET /api/commands/:id until status is done/error. Return result and screenshotUrl.
+Rules: do not call fetch from generated code; create real frames/text/auto-layout; keep edits reversible; explain what you changed.</code></pre>
+
+  <h2>Builtins</h2>
+  <table><thead><tr><th>Builtin</th><th>Args</th><th>Result</th></tr></thead><tbody>
+    <tr><td><code>whoami</code></td><td>—</td><td>Page, id, user, selection</td></tr>
+    <tr><td><code>pageInfo</code></td><td>—</td><td>Top-level children (id, name, type, x, y, w, h)</td></tr>
+    <tr><td><code>selection</code></td><td>—</td><td>Selected node ids/names/types</td></tr>
+    <tr><td><code>screenshot</code></td><td><code>{ nodeId, scale }</code></td><td>Saved PNG, <code>pngUrl</code> / <code>pngPath</code></td></tr>
+  </tbody></table>
+
+  <h2>Errors &amp; limits</h2>
+  <ul>
+    <li><code>401</code> — invalid API key or missing session cookie.</li>
+    <li><code>402</code> — monthly action quota reached (Free 100 / Starter 3,000 / Pro 15,000).</li>
+    <li><code>403</code> — eval disabled by operator (<code>CLOUD_ALLOW_EVAL=0</code>).</li>
+    <li><code>404</code> — unknown command id or not owned by you.</li>
+    <li><code>502</code> — upstream LLM error or Solana RPC failure.</li>
+    <li>Commands time out if the Figma plugin is closed; keep it open in Cloud mode.</li>
+  </ul>
+
+  <h2>Pricing &amp; payment</h2>
+  <p>Free: 100 actions/month · Starter: $5/month (3,000) · Pro: $15/month (15,000). Paid in <b>USDC on Solana</b> to Phantom wallet <code>3qu9Wh2mifE6wBrKbWQL9ydTWEyDQSp5kwjg28JqmEXG</code>; verify via dashboard → invoice → “I’ve paid — verify”. Sponsorship: $3/$5/$10/$25 USDC.</p>
+
+  <h2>Machine-readable links</h2>
+  <ul>
+    <li><a href="/openapi.json">OpenAPI 3.1</a></li>
+    <li><a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/ai.txt">ai.txt</a></li>
+    <li><a href="/.well-known/ai-plugin.json">.well-known/ai-plugin.json</a></li>
+    <li><a href="https://github.com/Toxanetoxa/figma-bridge">GitHub</a> · <a href="https://github.com/Toxanetoxa/figma-bridge/blob/main/AGENTS.md">AGENTS.md</a></li>
+  </ul>
+  <p style="margin-top:30px;color:var(--dim);font-size:12px">Not affiliated with Figma, Inc. Figma is a trademark of Figma, Inc.</p>
+</div>
+<script>
+  document.querySelectorAll(".tabbtns button").forEach((b) => b.onclick = () => {
+    document.querySelectorAll(".tabbtns button").forEach((x) => x.classList.toggle("on", x === b));
+    document.querySelectorAll(".tabpane").forEach((p) => { p.hidden = p.dataset.pane !== b.dataset.tab; });
+  });
+</script>
+</body>
+</html>

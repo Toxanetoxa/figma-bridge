@@ -94,6 +94,8 @@ Repository also has `AGENTS.md` with setup/testing instructions for coding agent
 
 ## Links
 
+- AI & SDK guide: https://figma-bridge-cloud-app.fly.dev/docs/ai (Markdown: /docs/ai.md)
+
 - Landing: https://figma-bridge-cloud-app.fly.dev/
 - Docs: https://figma-bridge-cloud-app.fly.dev/docs
 - llms.txt: https://figma-bridge-cloud-app.fly.dev/llms.txt

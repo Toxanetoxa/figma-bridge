@@ -24,6 +24,7 @@
 
 ## Documentation & machine-readable files
 
+- AI & SDK guide: https://figma-bridge-cloud-app.fly.dev/docs/ai (raw Markdown: /docs/ai.md)
 - Full LLM guide: https://figma-bridge-cloud-app.fly.dev/llms-full.txt
 - OpenAPI spec: https://figma-bridge-cloud-app.fly.dev/openapi.json
 - Web AI manifest: https://figma-bridge-cloud-app.fly.dev/.well-known/ai-plugin.json

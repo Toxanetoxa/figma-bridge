@@ -303,7 +303,7 @@ async function route(req, res) {
       try {
         const data = await readFile(join(PUBLIC_DIR, name));
         const ext = name.split(".").pop();
-        const types = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8", txt: "text/plain; charset=utf-8", xml: "application/xml; charset=utf-8", json: "application/json; charset=utf-8", svg: "image/svg+xml", png: "image/png", webmanifest: "application/manifest+json" };
+        const types = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8", txt: "text/plain; charset=utf-8", xml: "application/xml; charset=utf-8", json: "application/json; charset=utf-8", svg: "image/svg+xml", png: "image/png", webmanifest: "application/manifest+json", md: "text/markdown; charset=utf-8" };
         res.writeHead(200, { "content-type": types[ext] || "application/octet-stream", "cache-control": "no-cache" }); return res.end(data);
       } catch { /* fallthrough 404 */ }
     }
