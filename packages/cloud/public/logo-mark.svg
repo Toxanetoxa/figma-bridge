@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Figma Bridge">
+  <defs>
+    <linearGradient id="fb-tile" x1="8" y1="4" x2="56" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F8927F"/>
+      <stop offset="0.52" stop-color="#E8705F"/>
+      <stop offset="1" stop-color="#D24A40"/>
+    </linearGradient>
+    <linearGradient id="fb-glyph" x1="16" y1="14" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF9EF"/>
+      <stop offset="1" stop-color="#F3E4CF"/>
+    </linearGradient>
+    <radialGradient id="fb-shine" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(18 10) rotate(48) scale(42)">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="fb-shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#3B0E09" flood-opacity="0.38"/>
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#fb-tile)"/>
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="url(#fb-shine)"/>
+  <rect x="2.75" y="2.75" width="58.5" height="58.5" rx="16.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.5"/>
+  <g fill="none" stroke="url(#fb-glyph)" stroke-linecap="round" stroke-linejoin="round" filter="url(#fb-shadow)">
+    <path d="M14 46V37.5C14 27 21.8 18.5 32 18.5C42.2 18.5 50 27 50 37.5V46" stroke-width="5.6"/>
+    <path d="M11 47H53" stroke-width="5.6"/>
+  </g>
+  <circle cx="32" cy="18.5" r="4.2" fill="#FFE2B4"/>
+</svg>
