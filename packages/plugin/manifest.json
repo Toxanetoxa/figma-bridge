@@ -10,7 +10,7 @@
   "documentAccess": "dynamic-page",
   "networkAccess": {
     "allowedDomains": [
-      "none"
+      "https://figma-bridge-cloud.fly.dev"
     ],
     "devAllowedDomains": [
       "http://localhost:3927",

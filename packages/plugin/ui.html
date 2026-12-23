@@ -28,7 +28,7 @@
     const mode = $("mode"); let busy = false;
     const saved = (k, d) => localStorage.getItem(k) || d;
     mode.value = saved("fbMode", "local"); $("port").value = saved("fbPort", "3927"); $("token").value = saved("fbToken", "");
-    $("cloudUrl").value = saved("fbCloudUrl", "http://localhost:8787"); $("apiKey").value = saved("fbApiKey", "");
+    $("cloudUrl").value = saved("fbCloudUrl", "https://figma-bridge-cloud.fly.dev"); $("apiKey").value = saved("fbApiKey", "");
     function sync() {
       const cloud = mode.value === "cloud"; $("localBox").hidden = cloud; $("cloudBox").hidden = !cloud;
       $("hint").innerHTML = cloud ? 'Cloud mode: paste an API key from the <b>Figma Bridge Cloud</b> dashboard. Keep this plugin open.' : 'Local mode: run <b>figma-bridge start</b> on your machine. Keep this plugin open.';
