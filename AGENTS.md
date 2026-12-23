@@ -5,6 +5,7 @@ Figma Bridge Cloud is a hosted relay between AI agents/LLMs and Figma Desktop. N
 ## Public URLs
 - Live app / landing / dashboard: https://figma-bridge-cloud-app.fly.dev/
 - Docs: https://figma-bridge-cloud-app.fly.dev/docs
+- AI & SDK guide: https://figma-bridge-cloud-app.fly.dev/docs/ai (raw Markdown: /docs/ai.md)
 - LLM instructions: https://figma-bridge-cloud-app.fly.dev/llms.txt and /llms-full.txt
 - OpenAPI: https://figma-bridge-cloud-app.fly.dev/openapi.json
 - AI manifest: https://figma-bridge-cloud-app.fly.dev/.well-known/ai-plugin.json

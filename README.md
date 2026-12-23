@@ -148,6 +148,7 @@ pnpm test
 
 ## For AI agents & crawlers
 
+- **AI & SDK guide:** https://figma-bridge-cloud-app.fly.dev/docs/ai (Markdown: `/docs/ai.md`)
 - **llms.txt:** https://figma-bridge-cloud-app.fly.dev/llms.txt
 - **Full LLM guide:** https://figma-bridge-cloud-app.fly.dev/llms-full.txt
 - **OpenAPI:** https://figma-bridge-cloud-app.fly.dev/openapi.json
