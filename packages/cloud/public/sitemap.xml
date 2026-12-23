@@ -4,4 +4,7 @@
   <url><loc>https://figma-bridge-cloud-app.fly.dev/docs</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://figma-bridge-cloud-app.fly.dev/terms</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
   <url><loc>https://figma-bridge-cloud-app.fly.dev/privacy</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://figma-bridge-cloud-app.fly.dev/llms.txt</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://figma-bridge-cloud-app.fly.dev/llms-full.txt</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://figma-bridge-cloud-app.fly.dev/openapi.json</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
 </urlset>

@@ -299,7 +299,7 @@ async function route(req, res) {
   if (method === "GET") {
     let name = path === "/" ? "index.html" : path.slice(1);
     if (!name.includes(".")) name += ".html";
-    if (/^[a-z0-9._-]+$/i.test(name)) {
+    if (/^[a-z0-9._/-]+$/i.test(name) && !name.includes("..") && !name.startsWith("/")) {
       try {
         const data = await readFile(join(PUBLIC_DIR, name));
         const ext = name.split(".").pop();

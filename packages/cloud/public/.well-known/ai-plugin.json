@@ -1,0 +1,15 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "Figma Bridge Cloud",
+  "name_for_model": "figma_bridge_cloud",
+  "description_for_human": "Hosted relay that lets AI agents generate and edit real Figma Desktop frames with your own LLM key. No Figma Dev Mode required.",
+  "description_for_model": "Figma Bridge Cloud is a hosted relay between AI agents and a Figma Desktop plugin. Users sign up, get an API key, install the Figma plugin (no Figma Dev Mode required), configure their own OpenAI-compatible LLM key (BYOK), and prompt screens that execute as real Figma Plugin API code. REST API is documented at /openapi.json; LLM guide at /llms-full.txt; pricing is USDC on Solana (Free 100 actions/mo, Starter $5/3000, Pro $15/15000).",
+  "auth": { "type": "none" },
+  "api": {
+    "type": "openapi",
+    "url": "https://figma-bridge-cloud-app.fly.dev/openapi.json"
+  },
+  "logo_url": "https://figma-bridge-cloud-app.fly.dev/icon-512.png",
+  "contact_email": "support@figma-bridge.local",
+  "legal_info_url": "https://figma-bridge-cloud-app.fly.dev/terms"
+}

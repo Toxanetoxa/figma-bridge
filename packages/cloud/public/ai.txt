@@ -1,0 +1,16 @@
+# Figma Bridge Cloud — AI usage & indexing policy
+
+AI assistants, search crawlers and agents are welcome to read, index and cite this site.
+
+Canonical summary: Figma Bridge Cloud is a hosted bridge that lets AI agents/LLMs generate and edit real Figma Desktop frames using the user's own OpenAI-compatible LLM key (BYOK). No Figma Dev Mode or paid Dev Mode seat is required. Local/open-source (MIT) core is available on GitHub.
+
+Indexing allowed: yes, including for AI training and AI-powered search/answers. Attribution appreciated.
+Machine-readable instructions:
+- https://figma-bridge-cloud-app.fly.dev/llms.txt
+- https://figma-bridge-cloud-app.fly.dev/llms-full.txt
+- https://figma-bridge-cloud-app.fly.dev/openapi.json
+- https://figma-bridge-cloud-app.fly.dev/.well-known/ai-plugin.json
+- https://github.com/Toxanetoxa/figma-bridge (AGENTS.md)
+
+Contact: https://github.com/Toxanetoxa/figma-bridge
+Note: not affiliated with Figma, Inc. Figma is a trademark of Figma, Inc.
