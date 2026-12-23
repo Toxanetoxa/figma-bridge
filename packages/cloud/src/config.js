@@ -17,4 +17,8 @@ export const config = {
   secureCookies: (process.env.CLOUD_PUBLIC_URL || "").startsWith("https://"),
   sessionDays: 30,
   llmTimeoutMs: num(process.env.CLOUD_LLM_TIMEOUT_MS, 60_000),
+  telegramToken: process.env.TELEGRAM_BOT_TOKEN || "",
+  telegramChatId: process.env.TELEGRAM_CHAT_ID || "",
+  telegramApiBase: (process.env.TELEGRAM_API_BASE || "https://api.telegram.org").replace(/\/$/, ""),
+  telegramWatchMs: num(process.env.TELEGRAM_WATCH_INTERVAL_MS, 45_000),
 };

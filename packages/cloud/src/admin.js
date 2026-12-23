@@ -1,7 +1,14 @@
 import { db } from "./db.js";
 import { getPlan } from "./plans.js";
+import { sendTelegram } from "./telegram.js";
 
 const [cmd, email, planId, daysRaw] = process.argv.slice(2);
+if (cmd === "telegram-test") {
+  if (!process.env.TELEGRAM_BOT_TOKEN || !process.env.TELEGRAM_CHAT_ID) { console.error("Set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID first"); process.exit(1); }
+  const ok = await sendTelegram("✅ <b>Figma Bridge test</b> — Telegram notifications are working!");
+  console.log(ok ? "Sent!" : "Failed — check token/chat id (and that you pressed Start in the bot)");
+  process.exit(ok ? 0 : 1);
+}
 if (cmd !== "grant" || !email || !planId) {
   console.log("Usage: node --experimental-sqlite src/admin.js grant <email> <free|starter|pro> [days=30]");
   process.exit(1);

@@ -7,6 +7,8 @@ import { config } from "./config.js";
 import { db } from "./db.js";
 import { DONATION_AMOUNTS, PLANS, getPlan } from "./plans.js";
 import { decryptSecret, encryptSecret, hashKey, randomBase58, solanaPayUrl, verifyUsdcPayment } from "./crypto.js";
+import { notifyPayment, recordWalletEvent, startTelegramBot } from "./telegram.js";
+import { startWalletWatcher } from "./wallet-watcher.js";
 
 const PUBLIC_DIR = fileURLToPath(new URL("../public/", import.meta.url));
 const now = () => new Date().toISOString();
@@ -257,6 +259,8 @@ async function route(req, res) {
       const base = current.plan === invoice.plan && current.plan_expires_at && current.plan_expires_at > paidAt ? new Date(current.plan_expires_at) : new Date();
       db.prepare("UPDATE users SET plan = ?, plan_expires_at = ? WHERE id = ?").run(invoice.plan, addDays(base, 30), auth.user.id);
     }
+    recordWalletEvent(signature, invoice.amount_cents, true);
+    void notifyPayment({ amountCents: invoice.amount_cents, kind: invoice.kind, plan: invoice.plan, email: auth.user.email, signature });
     const updated = db.prepare("SELECT * FROM users WHERE id = ?").get(auth.user.id);
     return json(res, 200, { paid: true, invoice: { id: invoice.id, status: "paid", txSignature: signature }, user: publicUser(updated) });
   }
@@ -315,4 +319,6 @@ const server = createServer((req, res) => {
 server.listen(config.port, config.host, () => {
   console.log(`figma-bridge cloud listening on http://${config.host}:${config.port} (public: ${config.publicUrl})`);
   if (!config.walletAddress) console.log("Warning: CLOUD_WALLET_ADDRESS is not set — crypto checkout is disabled.");
+  startTelegramBot();
+  startWalletWatcher();
 });

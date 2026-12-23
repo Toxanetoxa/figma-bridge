@@ -37,5 +37,8 @@ db.exec(`
     user_id TEXT PRIMARY KEY, base_url TEXT NOT NULL, model TEXT NOT NULL, api_key_enc TEXT NOT NULL, updated_at TEXT NOT NULL
   );
   CREATE INDEX IF NOT EXISTS commands_queue_idx ON commands (user_id, status, created_at);
+  CREATE TABLE IF NOT EXISTS wallet_events (
+    signature TEXT PRIMARY KEY, amount_cents INTEGER NOT NULL, created_at TEXT NOT NULL, notified_at TEXT
+  );
   CREATE INDEX IF NOT EXISTS usage_user_idx ON usage_events (user_id, created_at);
 `);

@@ -67,6 +67,34 @@ If someone pays manually or via a method not auto-verified:
 node --experimental-sqlite --disable-warning=ExperimentalWarning src/admin.js grant user@example.com starter 30
 ```
 
+## Telegram notifications
+
+Get notified in Telegram when someone pays a plan, sponsors the project, or sends USDC directly to the wallet.
+
+1. In Telegram open **@BotFather** → `/newbot` → copy the bot token.
+2. Start a chat with your new bot and send `/start` — it replies with your **chat id**.
+3. Set secrets:
+   - `TELEGRAM_BOT_TOKEN=...`
+   - `TELEGRAM_CHAT_ID=...`
+4. Test: `node --experimental-sqlite --disable-warning=ExperimentalWarning src/admin.js telegram-test`
+
+The server checks invoices on verification **and** polls the Solana wallet every ~45 s for incoming USDC transfers, so direct Phantom payments are reported too. Wallet events are deduplicated in SQLite (`wallet_events`).
+
+## Deploy to Fly.io (Free plan)
+
+Our minimal server fits Fly.io's free monthly allowance (256 MB machine ~$2.19 + 1 GB volume ~$0.15).
+
+```bash
+brew install flyctl      # or: curl -L https://fly.io/install.sh | sh
+fly auth login
+cd packages/cloud
+fly volumes create figma_bridge_data --region fra --size 1
+fly secrets set CLOUD_SECRET=$(openssl rand -hex 32) TELEGRAM_BOT_TOKEN=... TELEGRAM_CHAT_ID=...
+fly deploy
+```
+
+`fly.toml` is preconfigured with the Phantom wallet `3qu9Wh2mifE6wBrKbWQL9ydTWEyDQSp5kwjg28JqmEXG` and app name `figma-bridge-cloud`; change `app`/`CLOUD_PUBLIC_URL` if Fly says the name is taken. Then build the plugin with `FIGMA_BRIDGE_CLOUD_URL=https://<your-app>.fly.dev pnpm --filter @figma-bridge/plugin build` and upload the `packages/plugin` folder in a GitHub release.
+
 ## Notes
 
 - `CLOUD_ALLOW_EVAL=0` disables raw code execution (only builtins; AI generation uses eval so it would be disabled too).
