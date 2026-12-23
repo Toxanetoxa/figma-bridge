@@ -22,69 +22,152 @@
 <meta name="twitter:description" content="Use your own LLM key to generate real Figma frames through our hosted plugin bridge. Open-source core, crypto pricing." />
 <meta name="twitter:image" content="https://figma-bridge-cloud-app.fly.dev/og.svg" />
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://github.com/Toxanetoxa/figma-bridge#org", "name": "Figma Bridge", "url": "https://github.com/Toxanetoxa/figma-bridge", "sameAs": ["https://github.com/Toxanetoxa/figma-bridge"]}, {"@type": "WebSite", "@id": "https://figma-bridge-cloud-app.fly.dev/#website", "url": "https://figma-bridge-cloud-app.fly.dev/", "name": "Figma Bridge Cloud", "description": "Hosted relay between AI agents and Figma Desktop"}, {"@type": "SoftwareApplication", "name": "Figma Bridge Cloud", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web, Figma Desktop plugin", "url": "https://figma-bridge-cloud-app.fly.dev/", "description": "AI agent bridge for Figma Desktop: bring your own LLM API key and generate real auto-layout frames via a hosted plugin relay.", "featureList": ["Hosted plugin relay", "Bring your own OpenAI-compatible LLM", "Real Figma Plugin API execution", "Screenshots and history", "Open-source self-hosted core", "MCP and REST command API"], "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Starter", "price": "5", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro", "price": "15", "priceCurrency": "USD"}]}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 </head>
 <body>
-<header class="top">
-  <a class="logo" href="/"><span class="mark">FB</span> Figma Bridge <span class="tag">Cloud</span></a>
-  <nav>
+<header class="top" id="top">
+  <a class="logo" href="/"><span class="mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M7 4h6a4 4 0 0 1 0 8H7V4Zm0 8h6a4 4 0 1 1 0 8H7v-8Z" stroke="currentColor" stroke-width="1.8"/></svg></span> Figma Bridge <span class="tag">Cloud</span></a>
+  <nav class="nav-links">
     <a href="#features">Features</a>
+    <a href="#workflow">Workflow</a>
     <a href="#pricing">Pricing</a>
     <a href="#sponsor">Sponsor</a>
     <a href="#faq">FAQ</a>
     <a href="/docs">Docs</a>
-    <button id="navAuth" class="btn ghost">Sign in</button>
   </nav>
+  <div class="nav-actions">
+    <a class="ghlink" href="https://github.com/Toxanetoxa/figma-bridge" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+    <button id="navAuth" class="btn ghost">Sign in</button>
+  </div>
 </header>
 
 <main id="landing">
   <section class="hero">
-    <div class="eyebrow">Cloud relay · BYOK · MCP-ready</div>
-    <h1>Your AI agent's hands<br/>inside <em>Figma</em>.</h1>
-    <p class="lead">No local daemon. Install the plugin, paste an API key, connect your own LLM key and generate real auto-layout screens right inside your Figma Desktop file — with your design system, at a fraction of the cost.</p>
-    <div class="cta">
-      <button id="heroStart" class="btn primary big">Start free</button>
-      <a href="#pricing" class="btn ghost big">See pricing</a>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <div class="eyebrow reveal"><span class="pulse"></span> Hosted relay · BYOK · MCP-ready</div>
+      <h1 class="reveal">Your AI agent's<br/><em>hands</em> inside Figma.</h1>
+      <p class="lead reveal">No local daemon. Connect your own LLM key to our hosted plugin relay and generate real, editable auto-layout frames — with your design system, at a fraction of the cost.</p>
+      <div class="cta reveal">
+        <button id="heroStart" class="btn primary big">Start free <span>→</span></button>
+        <a href="#pricing" class="btn ghost big">See pricing</a>
+      </div>
+      <div class="trustline reveal">
+        <span><i>✓</i> BYO OpenAI / Anthropic / OpenRouter / Ollama</span>
+        <span><i>✓</i> Real Figma plugin API</span>
+        <span><i>✓</i> Open-source core</span>
+      </div>
     </div>
-    <div class="pillars">
-      <span>✓ BYO OpenAI / Anthropic / OpenRouter / Ollama key</span>
-      <span>✓ Real Figma plugin API — not screenshots</span>
-      <span>✓ Open-source core</span>
-      <span>✓ Crypto checkout via Phantom</span>
+
+    <div class="hero-visual reveal">
+      <div class="canvas-shell">
+        <div class="canvas-bar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span class="file-pill">video-scale-v2.fig</span>
+          <span class="zoom">72%</span>
+        </div>
+        <div class="canvas-stage">
+          <div class="stage-side">
+            <span class="side-label">Pages</span>
+            <b>Desktop</b><span>Mobile</span><span>UI Kit</span>
+            <span class="side-label">Layers</span>
+            <span class="layer-dot">▸ Hero / v2</span>
+            <span class="layer-dot">▸ Feature grid</span>
+            <span class="layer-dot">▸ Pricing cards</span>
+          </div>
+          <div class="stage-main">
+            <div class="mini-frame frame-a">
+              <div class="mini-nav"><i></i><i></i><i></i></div>
+              <div class="mini-head"><span></span><span></span></div>
+              <div class="mini-cards"><b></b><b></b><b></b></div>
+              <div class="mini-selection"><span>Hero / Auto layout</span><i></i><i></i><i></i><i></i></div>
+            </div>
+            <div class="mini-frame frame-b">
+              <div class="mini-bar"></div><div class="mini-bar short"></div>
+              <div class="mini-row"><b></b><b></b></div>
+            </div>
+            <div class="prompt-float">
+              <span class="spark">✦</span>
+              <div><small>Prompt</small><p>Generate a dark pricing page with 3 cards…</p></div>
+              <span class="gen-dot"></span>
+            </div>
+            <div class="status-chip"><span>✓</span> Applied · auto-layout · tokens</div>
+          </div>
+        </div>
+      </div>
+      <div class="float-badge badge-one">BYOK <b>0.00</b> token markup</div>
+      <div class="float-badge badge-two"><span class="live"></span> Plugin connected</div>
     </div>
   </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>REAL FIGMA PLUGIN API</span><i>✦</i><span>BRING YOUR OWN MODEL</span><i>✦</i><span>HOSTED RELAY</span><i>✦</i><span>AUTO-LAYOUT</span><i>✦</i><span>MCP-READY</span><i>✦</i><span>OPEN-SOURCE CORE</span><i>✦</i><span>REAL FIGMA PLUGIN API</span><i>✦</i><span>BRING YOUR OWN MODEL</span><i>✦</i><span>HOSTED RELAY</span><i>✦</i><span>AUTO-LAYOUT</span><i>✦</i><span>MCP-READY</span><i>✦</i><span>OPEN-SOURCE CORE</span><i>✦</i>
+    </div>
+  </div>
 
   <section id="features" class="section">
-    <div class="eyebrow">Why Figma Bridge</div>
-    <h2>Built for design engineers and AI-native teams</h2>
-    <div class="grid">
-      <article><h3>Hosted relay</h3><p>We keep the queue, keys, screenshots and plugin connection online. Nothing to install on your machine.</p></article>
-      <article><h3>Bring your own model</h3><p>Use any OpenAI-compatible endpoint. You pay your LLM provider directly — no token markup.</p></article>
-      <article><h3>Real plugin API</h3><p>Frames, auto-layout, components, text styles — actual Figma nodes, not generated images.</p></article>
-      <article><h3>MCP + REST ready</h3><p>Drive it from your own agent via API keys, or connect tools later through MCP.</p></article>
-      <article><h3>Design-system aware</h3><p>Prompt from your real workflow and iterate on live screenshots before applying changes.</p></article>
-      <article><h3>Open-source core</h3><p>The local bridge and plugin are MIT-licensed. Host it yourself or use our cloud.</p></article>
+    <div class="section-head reveal">
+      <div class="eyebrow">Why Figma Bridge</div>
+      <h2>Built for design engineers<br/>and <em>AI-native</em> teams.</h2>
+      <p>Everything you need to let an agent work inside real Figma files — without buying another AI subscription or locking into one model.</p>
+    </div>
+    <div class="grid features">
+      <article class="feature reveal"><span class="num">01</span><div class="ficon">⇄</div><h3>Hosted relay</h3><p>We keep the queue, keys, screenshots and plugin connection online. Nothing to install or babysit on your machine.</p></article>
+      <article class="feature reveal"><span class="num">02</span><div class="ficon">✳</div><h3>Bring your own model</h3><p>Use any OpenAI-compatible endpoint — OpenAI, OpenRouter, local Ollama. You pay your provider directly, no token markup.</p></article>
+      <article class="feature reveal"><span class="num">03</span><div class="ficon">▣</div><h3>Real plugin API</h3><p>Frames, auto-layout, components, text styles — actual editable Figma nodes, not generated screenshots or flat mockups.</p></article>
+      <article class="feature reveal"><span class="num">04</span><div class="ficon">⌘</div><h3>MCP + REST ready</h3><p>Drive it from your own agent via API keys, scripts or the local MCP adapter. Composable with any workflow.</p></article>
+      <article class="feature reveal"><span class="num">05</span><div class="ficon">◈</div><h3>Design-system aware</h3><p>Iterate on live screenshots and apply decisions inside your file. Keep the result on-brand instead of “almost right”.</p></article>
+      <article class="feature reveal"><span class="num">06</span><div class="ficon">◐</div><h3>Open-source core</h3><p>MIT-licensed local bridge and plugin on GitHub. Self-host the whole thing or use our $5 hosted cloud.</p></article>
+    </div>
+  </section>
+  <section id="workflow" class="section workflow">
+    <div class="section-head reveal">
+      <div class="eyebrow">How it works</div>
+      <h2>From prompt to pixels<br/>in <em>three</em> steps.</h2>
+    </div>
+    <div class="steps-grid">
+      <article class="step reveal"><span class="step-num">01</span><h3>Create account &amp; key</h3><p>Sign up free and copy your <code>fb_live_…</code> API key from the dashboard.</p><div class="step-visual mono">fb_live_••••••••••••</div></article>
+      <article class="step reveal"><span class="step-num">02</span><h3>Open the plugin</h3><p>Import our Figma manifest once, switch to Cloud mode, paste your key. Keep the plugin window open.</p><div class="step-visual toggle"><span>Local</span><b>Cloud</b></div></article>
+      <article class="step reveal"><span class="step-num">03</span><h3>Prompt your LLM</h3><p>Add your own model key, describe the screen and watch editable frames appear in Figma.</p><div class="step-visual promptviz"><span>✦</span> “Make a clean pricing section…”</div></article>
     </div>
   </section>
 
-  <section id="pricing" class="section">
-    <div class="eyebrow">Pricing</div>
-    <h2>Simple monthly plans</h2>
-    <div id="planGrid" class="plans"></div>
-    <p class="fineprint">Paid via USDC on Solana to our Phantom wallet. BYOK — LLM usage is billed by your provider separately.</p>
+  <section id="pricing" class="section pricing">
+    <div class="section-head reveal">
+      <div class="eyebrow">Pricing</div>
+      <h2>Simple monthly plans.<br/><em>Crypto only.</em></h2>
+      <p>Paid in USDC on Solana to our Phantom wallet. BYOK — LLM usage is billed by your provider separately.</p>
+    </div>
+    <div id="planGrid" class="plans reveal"></div>
+    <p class="fineprint reveal">No cards, no Stripe. Mainnet USDC on Solana · activate in seconds after on-chain confirmation.</p>
   </section>
 
-  <section id="sponsor" class="section sponsor">
-    <div class="eyebrow">Sponsorship</div>
-    <h2>Buy me a beer 🍺</h2>
-    <p class="lead small">Figma Bridge is maintained in the open. If it saves you time, you can tip in USDC on Solana — every beer keeps the server alive.</p>
-    <div id="tipGrid" class="tips"></div>
-    <p class="wallet">Wallet: <code id="walletAddress">not configured yet</code> <button id="copyWallet" class="btn ghost small">Copy</button></p>
+  <section id="sponsor" class="section sponsor-section">
+    <div class="sponsor-card reveal">
+      <div class="sponsor-glow" aria-hidden="true"></div>
+      <div class="sponsor-copy">
+        <div class="eyebrow gold">Sponsorship</div>
+        <h2>Buy me a <em>beer</em> 🍺</h2>
+        <p>Figma Bridge is maintained in the open. If it saves you time, tip in USDC on Solana — every beer keeps the server alive.</p>
+        <div id="tipGrid" class="tips"></div>
+        <p class="wallet">Phantom wallet <code id="walletAddress">not configured yet</code> <button id="copyWallet" class="btn ghost small">Copy</button></p>
+      </div>
+      <div class="sponsor-art" aria-hidden="true">
+        <div class="orbit o1"></div><div class="orbit o2"></div>
+        <div class="coin">◎<span>USDC</span></div>
+        <span class="spark s1">✦</span><span class="spark s2">✦</span>
+      </div>
+    </div>
   </section>
 
   <section id="faq" class="section">
-    <div class="eyebrow">FAQ</div>
-    <h2>Questions &amp; answers</h2>
-    <div class="faq">
+    <div class="section-head reveal">
+      <div class="eyebrow">FAQ</div>
+      <h2>Questions &amp; <em>answers.</em></h2>
+    </div>
+    <div class="faq reveal">
       <details open><summary>What is Figma Bridge Cloud?</summary><p>A hosted relay between your AI agent or LLM and Figma Desktop. The plugin executes real Figma Plugin API commands, so you get editable frames, auto-layout and text styles instead of a flat mockup image.</p></details>
       <details><summary>How is it different from Figma MCP or Figma AI?</summary><p>We are model-agnostic and two-way: use your own OpenAI, Anthropic, OpenRouter or local Ollama key, pay for the bridge instead of per-seat AI, and either use our cloud or self-host the MIT open-source core.</p></details>
       <details><summary>Do I need my own LLM API key?</summary><p>Yes — bring your own key (BYOK). The key is encrypted at rest on the server, and LLM usage is billed by your provider directly, so there is no token markup.</p></details>
@@ -94,17 +177,14 @@
     </div>
   </section>
 
-  <section id="how" class="section">
-    <div class="eyebrow">Quick start</div>
-    <h2>Three steps</h2>
-    <ol class="steps">
-      <li><b>Create an account</b> and copy your API key.</li>
-      <li><b>Import the plugin:</b> Figma Desktop → Plugins → Development → Import plugin from manifest (the cloud-enabled build). Open it and choose <i>Cloud</i>, paste API key.</li>
-      <li><b>Add your LLM key</b> in the dashboard, type a prompt like “Сделай мобильный экран каталога” and watch frames appear in Figma.</li>
-    </ol>
+  <section class="section final-cta reveal">
+    <div class="cta-card">
+      <div class="eyebrow">Ready when you are</div>
+      <h2>Give your agent <em>hands</em><br/>in Figma today.</h2>
+      <div class="cta"><button class="btn primary big" onclick="document.getElementById('heroStart').click()">Start free <span>→</span></button><a href="/docs" class="btn ghost big">Read docs</a></div>
+    </div>
   </section>
 </main>
-
 <main id="app" hidden>
   <div class="apphead">
     <div><div class="eyebrow">Dashboard</div><h1 id="hello">Welcome</h1></div>
@@ -113,14 +193,16 @@
   <div class="usage card"><div id="usageText">—</div><div class="bar"><i id="usageBar"></i></div></div>
   <div class="cols">
     <section class="card">
-      <h2>1. Connect plugin</h2>
+      <div class="card-kicker">01 · Connect</div>
+      <h2>Connect plugin</h2>
       <p>Import <code>packages/plugin/manifest.json</code> into Figma Desktop, open <b>Figma Bridge</b>, switch to <b>Cloud</b> and paste an API key.</p>
       <div class="row"><input id="keyName" placeholder="Key name (e.g. laptop)" /><button id="createKey" class="btn primary">Create key</button></div>
       <div id="newKey" class="secret" hidden></div>
       <ul id="keyList" class="list"></ul>
     </section>
     <section class="card">
-      <h2>2. Your LLM (BYOK)</h2>
+      <div class="card-kicker">02 · Model</div>
+      <h2>Your LLM <span class="byok">BYOK</span></h2>
       <p>OpenAI-compatible endpoint. Key is encrypted at rest on the server.</p>
       <label>Base URL<input id="llmBase" placeholder="https://api.openai.com/v1" /></label>
       <label>Model<input id="llmModel" placeholder="gpt-4o-mini" /></label>
@@ -130,24 +212,27 @@
     </section>
   </div>
   <section class="card">
-    <h2>3. Generate in Figma</h2>
+    <div class="card-kicker">03 · Generate</div>
+    <h2>Generate in Figma</h2>
     <p>Describe the screen or edit. The LLM writes Figma Plugin API code, the plugin executes it in your open file.</p>
-    <textarea id="prompt" placeholder="Create a dark pricing page with 3 cards, orange accent, auto layout..."></textarea>
-    <button id="generate" class="btn primary">Generate ✨</button>
+    <textarea id="prompt" placeholder="Create a dark pricing page with 3 cards, coral accent, auto layout..."></textarea>
+    <button id="generate" class="btn primary">Generate ✦</button>
     <span id="genStatus" class="muted"></span>
     <pre id="genResult" class="result" hidden></pre>
     <img id="genShot" class="shot" hidden alt="Figma screenshot" />
   </section>
   <div class="cols">
     <section class="card">
-      <h2>Billing</h2>
+      <div class="card-kicker">Billing</div>
+      <h2>Plan &amp; invoices</h2>
       <p id="planText"></p>
       <div id="upgradeGrid" class="ups"></div>
       <h3>Invoices</h3>
       <ul id="invoiceList" class="list"></ul>
     </section>
     <section class="card">
-      <h2>Sponsor</h2>
+      <div class="card-kicker">Support</div>
+      <h2>Sponsor <span class="byok gold">🍺</span></h2>
       <p>USDC on Solana → Phantom wallet.</p>
       <div id="appTips" class="tips"></div>
     </section>
@@ -155,15 +240,15 @@
 </main>
 
 <footer class="foot">
-  <div>© 2026 Figma Bridge · <a href="https://github.com/Toxanetoxa/figma-bridge">GitHub</a> · <a href="/docs">Docs</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></div>
-  <div class="muted">Not affiliated with Figma, Inc. Figma is a trademark of Figma, Inc.</div>
+  <div class="foot-top">
+    <a class="logo" href="/"><span class="mark">FB</span> Figma Bridge</a>
+    <div class="foot-links"><a href="https://github.com/Toxanetoxa/figma-bridge">GitHub</a><a href="/docs">Docs</a><a href="/llms.txt">llms.txt</a><a href="/sitemap.xml">Sitemap</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 Figma Bridge · Built in the open · MIT core</span><span>Not affiliated with Figma, Inc.</span></div>
 </footer>
 
 <div id="modal" class="modal" hidden>
-  <div class="modalbox">
-    <button id="modalClose" class="x">×</button>
-    <div id="modalBody"></div>
-  </div>
+  <div class="modalbox"><button id="modalClose" class="x">×</button><div id="modalBody"></div></div>
 </div>
 <div id="toast" class="toast" hidden></div>
 <script src="/app.js"></script>

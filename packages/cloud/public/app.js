@@ -165,3 +165,13 @@ $("#generate").onclick = async () => {
   finally { btn.disabled = false; }
 };
 boot();
+
+// --- landing motion: reveal on scroll, cursor spotlight on feature cards, glass header ---
+const io = new IntersectionObserver((entries) => { for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach((el) => { if (!el.classList.contains("reveal")) return; io.observe(el); });
+document.querySelectorAll(".feature").forEach((card) => {
+  card.addEventListener("pointermove", (e) => { const r = card.getBoundingClientRect(); card.style.setProperty("--mx", (e.clientX - r.left) + "px"); card.style.setProperty("--my", (e.clientY - r.top) + "px"); });
+});
+const topEl = document.getElementById("top");
+const onScroll = () => topEl && topEl.classList.toggle("scrolled", window.scrollY > 12);
+window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
