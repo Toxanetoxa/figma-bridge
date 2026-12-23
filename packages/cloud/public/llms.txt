@@ -21,15 +21,15 @@
 
 ## Quick start
 
-1. Create an account at https://figma-bridge-cloud.fly.dev/ and create an API key (`fb_live_...`).
+1. Create an account at https://figma-bridge-cloud-app.fly.dev/ and create an API key (`fb_live_...`).
 2. In Figma Desktop: Plugins → Development → Import plugin from manifest → select `packages/plugin/manifest.json` from https://github.com/Toxanetoxa/figma-bridge.
-3. Open the Figma Bridge plugin, choose "Cloud", set URL `https://figma-bridge-cloud.fly.dev` and paste the API key.
+3. Open the Figma Bridge plugin, choose "Cloud", set URL `https://figma-bridge-cloud-app.fly.dev` and paste the API key.
 4. In the dashboard add LLM config: base URL (e.g. https://api.openai.com/v1), model (e.g. gpt-4o-mini), API key.
 5. Type a prompt in "Generate in Figma". Keep the plugin window open.
 
 ## API (for agents)
 
-Base URL: https://figma-bridge-cloud.fly.dev
+Base URL: https://figma-bridge-cloud-app.fly.dev
 
 - `POST /api/auth/register` / `POST /api/auth/login` — email + password, cookie session.
 - `GET/POST/DELETE /api/keys` — API keys (`fb_live_...`), Bearer auth for API calls.
@@ -42,6 +42,6 @@ Base URL: https://figma-bridge-cloud.fly.dev
 ## Links
 
 - Source code / local CLI / MCP adapter: https://github.com/Toxanetoxa/figma-bridge
-- Docs: https://figma-bridge-cloud.fly.dev/docs
-- Pricing & FAQ: https://figma-bridge-cloud.fly.dev/#pricing
+- Docs: https://figma-bridge-cloud-app.fly.dev/docs
+- Pricing & FAQ: https://figma-bridge-cloud-app.fly.dev/#pricing
 - Note: not affiliated with Figma, Inc. Figma is a trademark of Figma, Inc.

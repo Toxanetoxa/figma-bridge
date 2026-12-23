@@ -15,4 +15,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://figma-bridge-cloud.fly.dev/sitemap.xml
+Sitemap: https://figma-bridge-cloud-app.fly.dev/sitemap.xml

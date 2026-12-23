@@ -1,4 +1,4 @@
-app = "figma-bridge-cloud"
+app = "figma-bridge-cloud-app"
 primary_region = "fra"
 
 [build]
@@ -9,7 +9,7 @@ primary_region = "fra"
   CLOUD_PORT = "8787"
   CLOUD_DATA_DIR = "/data"
   CLOUD_WALLET_ADDRESS = "3qu9Wh2mifE6wBrKbWQL9ydTWEyDQSp5kwjg28JqmEXG"
-  CLOUD_PUBLIC_URL = "https://figma-bridge-cloud.fly.dev"
+  CLOUD_PUBLIC_URL = "https://figma-bridge-cloud-app.fly.dev"
 
 [[mounts]]
   source = "figma_bridge_data"
