@@ -4,10 +4,19 @@
   "api": "1.0.0",
   "main": "code.js",
   "ui": "ui.html",
-  "editorType": ["figma"],
+  "editorType": [
+    "figma"
+  ],
   "documentAccess": "dynamic-page",
   "networkAccess": {
-    "allowedDomains": ["none"],
-    "devAllowedDomains": ["http://localhost:3927", "http://127.0.0.1:3927"]
+    "allowedDomains": [
+      "none"
+    ],
+    "devAllowedDomains": [
+      "http://localhost:3927",
+      "http://127.0.0.1:3927",
+      "http://localhost:8787",
+      "http://127.0.0.1:8787"
+    ]
   }
 }

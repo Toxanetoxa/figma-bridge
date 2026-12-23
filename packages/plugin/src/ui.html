@@ -3,73 +3,77 @@
 <head>
 <meta charset="utf-8" />
 <style>
-  * { box-sizing: border-box; }
-  body { margin:0; padding:14px; background:#0d0d10; color:#f4f4f5; font:12px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-  h1 { display:flex; align-items:center; gap:8px; margin:0 0 10px; font-size:14px; }
-  .dot { width:8px; height:8px; border-radius:50%; background:#f59e0b; flex:none; }
-  .dot.ok { background:#22c55e; } .dot.err { background:#ef4444; }
-  label { display:block; margin-top:8px; color:#a1a1aa; font-size:11px; }
-  input { width:100%; margin-top:3px; padding:6px 8px; border:1px solid #2a2a31; border-radius:7px; background:#17171c; color:#f4f4f5; font:inherit; outline:none; }
-  input:focus { border-color:#f97316; }
-  button { margin-top:10px; width:100%; padding:7px 10px; border:0; border-radius:7px; background:#f97316; color:#160b03; font-weight:700; cursor:pointer; }
-  .hint { margin-top:10px; color:#71717a; font-size:10.5px; line-height:1.5; }
-  #status { margin-top:10px; padding:8px; border-radius:7px; background:#17171c; color:#d4d4d8; min-height:34px; }
+  *{box-sizing:border-box}body{margin:0;padding:14px;background:#0d0d10;color:#f4f4f5;font:12px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  h1{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14px}.dot{width:8px;height:8px;border-radius:50%;background:#f59e0b;flex:none}.dot.ok{background:#22c55e}.dot.err{background:#ef4444}
+  label{display:block;margin-top:8px;color:#a1a1aa;font-size:11px}input,select{width:100%;margin-top:3px;padding:6px 8px;border:1px solid #2a2a31;border-radius:7px;background:#17171c;color:#f4f4f5;font:inherit;outline:none}input:focus,select:focus{border-color:#f97316}
+  button{margin-top:10px;width:100%;padding:7px 10px;border:0;border-radius:7px;background:#f97316;color:#160b03;font-weight:700;cursor:pointer}.hint{margin-top:10px;color:#71717a;font-size:10.5px;line-height:1.5}#status{margin-top:10px;padding:8px;border-radius:7px;background:#17171c;color:#d4d4d8;min-height:34px}[hidden]{display:none!important}
 </style>
 </head>
 <body>
   <h1><span id="dot" class="dot"></span>Figma Bridge</h1>
-  <div id="status">Connecting to localhost:3927…</div>
-  <label>Bridge token (optional)
-    <input id="token" type="password" placeholder="FIGMA_BRIDGE_TOKEN" autocomplete="off" />
-  </label>
-  <label>Port (manifest whitelist defaults to 3927)
-    <input id="port" type="number" min="1" max="65535" value="3927" />
-  </label>
+  <div id="status">Connecting…</div>
+  <label>Mode<select id="mode"><option value="local">Local daemon (localhost:3927)</option><option value="cloud">Figma Bridge Cloud</option></select></label>
+  <div id="localBox">
+    <label>Port<input id="port" type="number" min="1" max="65535" value="3927" /></label>
+    <label>Bridge token (optional)<input id="token" type="password" placeholder="FIGMA_BRIDGE_TOKEN" autocomplete="off" /></label>
+  </div>
+  <div id="cloudBox" hidden>
+    <label>Cloud URL<input id="cloudUrl" placeholder="https://bridge.example.com" /></label>
+    <label>API key<input id="apiKey" type="password" placeholder="fb_live_..." autocomplete="off" /></label>
+  </div>
   <button id="save">Save &amp; reconnect</button>
-  <div class="hint">Keep this plugin window open while your agent or CLI runs commands. Start the daemon with <b>figma-bridge start</b>.</div>
+  <div class="hint" id="hint"></div>
   <script>
-    const dot = document.getElementById("dot");
-    const statusEl = document.getElementById("status");
-    const tokenEl = document.getElementById("token");
-    const portEl = document.getElementById("port");
-    let port = Number(localStorage.getItem("figmaBridgePort") || 3927);
-    let token = localStorage.getItem("figmaBridgeToken") || "";
-    portEl.value = String(port); tokenEl.value = token;
-    let busy = false;
-    document.getElementById("save").onclick = () => {
-      port = Math.max(1, Math.min(65535, Number(portEl.value) || 3927));
-      token = tokenEl.value.trim();
-      localStorage.setItem("figmaBridgePort", String(port));
-      localStorage.setItem("figmaBridgeToken", token);
-      busy = false; statusEl.textContent = "Reconnecting…";
+    const $ = (id) => document.getElementById(id);
+    const mode = $("mode"); let busy = false;
+    const saved = (k, d) => localStorage.getItem(k) || d;
+    mode.value = saved("fbMode", "local"); $("port").value = saved("fbPort", "3927"); $("token").value = saved("fbToken", "");
+    $("cloudUrl").value = saved("fbCloudUrl", "__CLOUD_URL__"); $("apiKey").value = saved("fbApiKey", "");
+    function sync() {
+      const cloud = mode.value === "cloud"; $("localBox").hidden = cloud; $("cloudBox").hidden = !cloud;
+      $("hint").innerHTML = cloud ? 'Cloud mode: paste an API key from the <b>Figma Bridge Cloud</b> dashboard. Keep this plugin open.' : 'Local mode: run <b>figma-bridge start</b> on your machine. Keep this plugin open.';
+    }
+    sync(); mode.onchange = () => { sync(); busy = false; };
+    $("save").onclick = () => {
+      localStorage.setItem("fbMode", mode.value); localStorage.setItem("fbPort", $("port").value);
+      localStorage.setItem("fbToken", $("token").value.trim()); localStorage.setItem("fbCloudUrl", $("cloudUrl").value.trim().replace(/\/$/, ""));
+      localStorage.setItem("fbApiKey", $("apiKey").value.trim()); busy = false; $("status").textContent = "Reconnecting…";
     };
     window.onmessage = async (event) => {
-      const msg = event.data && event.data.pluginMessage;
-      if (!msg || msg.type !== "result") return;
-      busy = false;
-      statusEl.textContent = (msg.ok ? "✓ Done " : "✗ Error ") + msg.id;
+      const msg = event.data && event.data.pluginMessage; if (!msg || msg.type !== "result") return;
+      busy = false; $("status").textContent = (msg.ok ? "✓ Done " : "✗ Error ") + msg.id;
       try {
-        await fetch("http://localhost:" + port + "/result" + (token ? "?token=" + encodeURIComponent(token) : ""), {
-          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(msg),
-        });
+        if (mode.value === "cloud") {
+          const base = $("cloudUrl").value.trim().replace(/\/$/, "");
+          await fetch(base + "/api/plugin/result", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + $("apiKey").value.trim() }, body: JSON.stringify(msg) });
+        } else {
+          const port = Number($("port").value) || 3927; const token = $("token").value.trim();
+          await fetch("http://localhost:" + port + "/result" + (token ? "?token=" + encodeURIComponent(token) : ""), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(msg) });
+        }
       } catch (e) {}
     };
     async function poll() {
       if (!busy) {
         try {
-          const url = "http://localhost:" + port + "/poll?t=" + Date.now() + (token ? "&token=" + encodeURIComponent(token) : "");
-          const res = await fetch(url, { cache: "no-store" });
-          if (res.status === 401) { dot.className = "dot err"; statusEl.textContent = "Unauthorized — token mismatch"; }
-          else {
-            const d = await res.json();
-            if (d && d.id) {
-              busy = true; dot.className = "dot ok"; statusEl.textContent = "Executing " + d.id + "…";
-              parent.postMessage({ pluginMessage: { type: "exec", id: d.id, code: d.code, builtin: d.builtin, args: d.args } }, "*");
-            } else { dot.className = "dot ok"; statusEl.textContent = "Ready · " + new Date().toLocaleTimeString(); }
+          let cmd = null;
+          if (mode.value === "cloud") {
+            const base = $("cloudUrl").value.trim().replace(/\/$/, "");
+            const res = await fetch(base + "/api/plugin/poll", { method: "POST", headers: { Authorization: "Bearer " + $("apiKey").value.trim(), "Content-Type": "application/json" }, body: "{}", cache: "no-store" });
+            if (res.status === 401 || res.status === 403) { $("dot").className = "dot err"; $("status").textContent = res.status === 401 ? "Cloud: invalid API key" : "Cloud: unauthorized"; throw new Error("auth"); }
+            cmd = await res.json();
+          } else {
+            const port = Number($("port").value) || 3927; const token = $("token").value.trim();
+            const res = await fetch("http://localhost:" + port + "/poll?t=" + Date.now() + (token ? "&token=" + encodeURIComponent(token) : ""), { cache: "no-store" });
+            if (res.status === 401) { $("dot").className = "dot err"; $("status").textContent = "Local: token mismatch"; throw new Error("auth"); }
+            cmd = await res.json();
           }
-        } catch (e) { dot.className = "dot"; statusEl.textContent = "Bridge offline on localhost:" + port + " — retrying…"; }
+          if (cmd && cmd.id) {
+            busy = true; $("dot").className = "dot ok"; $("status").textContent = "Executing " + cmd.id + "…";
+            parent.postMessage({ pluginMessage: { type: "exec", id: cmd.id, code: cmd.code, builtin: cmd.builtin, args: cmd.args } }, "*");
+          } else { $("dot").className = "dot ok"; $("status").textContent = (mode.value === "cloud" ? "Cloud connected" : "Ready") + " · " + new Date().toLocaleTimeString(); }
+        } catch (e) { if (String(e.message) !== "auth") { $("dot").className = "dot"; $("status").textContent = "Bridge offline — retrying…"; } }
       }
-      setTimeout(poll, 300);
+      setTimeout(poll, mode.value === "cloud" ? 700 : 300);
     }
     poll();
   </script>

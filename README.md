@@ -113,6 +113,17 @@ OpenCode (`opencode.jsonc`, under `mcp.servers`):
 
 Yes, Figma allows publishing community plugins, but **the current plugin is a developer tool** (it polls localhost and executes arbitrary JS). See [docs/figma-community-publishing.md](docs/figma-community-publishing.md) for what would need to change and why review is risky.
 
+## Hosted cloud (optional)
+
+Don't want to run a local daemon? `packages/cloud` is a small self-hostable cloud relay with accounts, API keys, BYOK LLM settings, usage quotas, crypto checkout (USDC on Solana via Phantom) and a landing/dashboard UI.
+
+```bash
+cp packages/cloud/.env.example packages/cloud/.env   # set CLOUD_SECRET + CLOUD_WALLET_ADDRESS
+pnpm --filter @figma-bridge/cloud start               # http://localhost:8787
+```
+
+Full deploy guide: [packages/cloud/README.md](packages/cloud/README.md).
+
 ## Development
 
 ```bash

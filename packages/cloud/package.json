@@ -1,0 +1,17 @@
+{
+  "name": "@figma-bridge/cloud",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hosted relay + dashboard + crypto billing for figma-bridge.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node --experimental-sqlite --disable-warning=ExperimentalWarning --watch src/server.js",
+    "start": "node --experimental-sqlite --disable-warning=ExperimentalWarning src/server.js",
+    "grant": "node --experimental-sqlite --disable-warning=ExperimentalWarning src/admin.js grant",
+    "check": "node --check src/server.js"
+  }
+}

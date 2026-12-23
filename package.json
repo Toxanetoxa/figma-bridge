@@ -1,6 +1,6 @@
 {
   "name": "figma-bridge",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Local bridge between AI agents / CLI and a Figma Desktop plugin.",
   "license": "MIT",
@@ -9,10 +9,17 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "pnpm --filter figma-plugin-bridge build && pnpm --filter @figma-bridge/plugin build",
+    "build": "pnpm --filter figma-plugin-bridge build && pnpm --filter @figma-bridge/plugin build && pnpm --filter @figma-bridge/cloud check",
     "typecheck": "pnpm --filter figma-plugin-bridge typecheck",
     "test": "pnpm --filter figma-plugin-bridge test",
     "start": "pnpm --filter figma-plugin-bridge start",
-    "mcp": "pnpm --filter figma-plugin-bridge mcp"
+    "mcp": "pnpm --filter figma-plugin-bridge mcp",
+    "cloud": "pnpm --filter @figma-bridge/cloud start",
+    "cloud:grant": "pnpm --filter @figma-bridge/cloud grant"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3"
+    ]
   }
 }

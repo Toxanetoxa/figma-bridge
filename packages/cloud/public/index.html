@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Figma Bridge Cloud — AI agent for your Figma files</title>
+<meta name="description" content="Hosted relay between your AI agent and Figma Desktop. Bring your own LLM key, keep your design system, pay as you go." />
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="/"><span class="mark">FB</span> Figma Bridge <span class="tag">Cloud</span></a>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#sponsor">Sponsor</a>
+    <button id="navAuth" class="btn ghost">Sign in</button>
+  </nav>
+</header>
+
+<main id="landing">
+  <section class="hero">
+    <div class="eyebrow">Cloud relay · BYOK · MCP-ready</div>
+    <h1>Your AI agent's hands<br/>inside <em>Figma</em>.</h1>
+    <p class="lead">No local daemon. Install the plugin, paste an API key, connect your own LLM key and generate real auto-layout screens right inside your Figma Desktop file — with your design system, at a fraction of the cost.</p>
+    <div class="cta">
+      <button id="heroStart" class="btn primary big">Start free</button>
+      <a href="#pricing" class="btn ghost big">See pricing</a>
+    </div>
+    <div class="pillars">
+      <span>✓ BYO OpenAI / Anthropic / OpenRouter / Ollama key</span>
+      <span>✓ Real Figma plugin API — not screenshots</span>
+      <span>✓ Open-source core</span>
+      <span>✓ Crypto checkout via Phantom</span>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="eyebrow">Why Figma Bridge</div>
+    <h2>Built for design engineers and AI-native teams</h2>
+    <div class="grid">
+      <article><h3>Hosted relay</h3><p>We keep the queue, keys, screenshots and plugin connection online. Nothing to install on your machine.</p></article>
+      <article><h3>Bring your own model</h3><p>Use any OpenAI-compatible endpoint. You pay your LLM provider directly — no token markup.</p></article>
+      <article><h3>Real plugin API</h3><p>Frames, auto-layout, components, text styles — actual Figma nodes, not generated images.</p></article>
+      <article><h3>MCP + REST ready</h3><p>Drive it from your own agent via API keys, or connect tools later through MCP.</p></article>
+      <article><h3>Design-system aware</h3><p>Prompt from your real workflow and iterate on live screenshots before applying changes.</p></article>
+      <article><h3>Open-source core</h3><p>The local bridge and plugin are MIT-licensed. Host it yourself or use our cloud.</p></article>
+    </div>
+  </section>
+
+  <section id="pricing" class="section">
+    <div class="eyebrow">Pricing</div>
+    <h2>Simple monthly plans</h2>
+    <div id="planGrid" class="plans"></div>
+    <p class="fineprint">Paid via USDC on Solana to our Phantom wallet. BYOK — LLM usage is billed by your provider separately.</p>
+  </section>
+
+  <section id="sponsor" class="section sponsor">
+    <div class="eyebrow">Sponsorship</div>
+    <h2>Buy me a beer 🍺</h2>
+    <p class="lead small">Figma Bridge is maintained in the open. If it saves you time, you can tip in USDC on Solana — every beer keeps the server alive.</p>
+    <div id="tipGrid" class="tips"></div>
+    <p class="wallet">Wallet: <code id="walletAddress">not configured yet</code> <button id="copyWallet" class="btn ghost small">Copy</button></p>
+  </section>
+
+  <section id="how" class="section">
+    <div class="eyebrow">Quick start</div>
+    <h2>Three steps</h2>
+    <ol class="steps">
+      <li><b>Create an account</b> and copy your API key.</li>
+      <li><b>Import the plugin:</b> Figma Desktop → Plugins → Development → Import plugin from manifest (the cloud-enabled build). Open it and choose <i>Cloud</i>, paste API key.</li>
+      <li><b>Add your LLM key</b> in the dashboard, type a prompt like “Сделай мобильный экран каталога” and watch frames appear in Figma.</li>
+    </ol>
+  </section>
+</main>
+
+<main id="app" hidden>
+  <div class="apphead">
+    <div><div class="eyebrow">Dashboard</div><h1 id="hello">Welcome</h1></div>
+    <button id="logout" class="btn ghost">Log out</button>
+  </div>
+  <div class="usage card"><div id="usageText">—</div><div class="bar"><i id="usageBar"></i></div></div>
+  <div class="cols">
+    <section class="card">
+      <h2>1. Connect plugin</h2>
+      <p>Import <code>packages/plugin/manifest.json</code> into Figma Desktop, open <b>Figma Bridge</b>, switch to <b>Cloud</b> and paste an API key.</p>
+      <div class="row"><input id="keyName" placeholder="Key name (e.g. laptop)" /><button id="createKey" class="btn primary">Create key</button></div>
+      <div id="newKey" class="secret" hidden></div>
+      <ul id="keyList" class="list"></ul>
+    </section>
+    <section class="card">
+      <h2>2. Your LLM (BYOK)</h2>
+      <p>OpenAI-compatible endpoint. Key is encrypted at rest on the server.</p>
+      <label>Base URL<input id="llmBase" placeholder="https://api.openai.com/v1" /></label>
+      <label>Model<input id="llmModel" placeholder="gpt-4o-mini" /></label>
+      <label>API key<input id="llmKey" type="password" placeholder="sk-..." autocomplete="off" /></label>
+      <button id="saveLlm" class="btn primary">Save LLM config</button>
+      <span id="llmStatus" class="muted"></span>
+    </section>
+  </div>
+  <section class="card">
+    <h2>3. Generate in Figma</h2>
+    <p>Describe the screen or edit. The LLM writes Figma Plugin API code, the plugin executes it in your open file.</p>
+    <textarea id="prompt" placeholder="Create a dark pricing page with 3 cards, orange accent, auto layout..."></textarea>
+    <button id="generate" class="btn primary">Generate ✨</button>
+    <span id="genStatus" class="muted"></span>
+    <pre id="genResult" class="result" hidden></pre>
+    <img id="genShot" class="shot" hidden alt="Figma screenshot" />
+  </section>
+  <div class="cols">
+    <section class="card">
+      <h2>Billing</h2>
+      <p id="planText"></p>
+      <div id="upgradeGrid" class="ups"></div>
+      <h3>Invoices</h3>
+      <ul id="invoiceList" class="list"></ul>
+    </section>
+    <section class="card">
+      <h2>Sponsor</h2>
+      <p>USDC on Solana → Phantom wallet.</p>
+      <div id="appTips" class="tips"></div>
+    </section>
+  </div>
+</main>
+
+<div id="modal" class="modal" hidden>
+  <div class="modalbox">
+    <button id="modalClose" class="x">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>

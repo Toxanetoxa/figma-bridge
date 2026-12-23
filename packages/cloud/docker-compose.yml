@@ -1,0 +1,15 @@
+services:
+  cloud:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      CLOUD_HOST: 0.0.0.0
+      CLOUD_PORT: 8787
+      CLOUD_DATA_DIR: /app/data
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - figma_bridge_data:/app/data
+volumes:
+  figma_bridge_data:
