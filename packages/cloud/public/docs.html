@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Docs — Figma Bridge Cloud</title>
+<meta name="description" content="Figma Bridge Cloud documentation: connect the Figma plugin, create API keys, configure an OpenAI-compatible LLM, use the REST command API and pricing." />
+<link rel="canonical" href="https://figma-bridge-cloud.fly.dev/docs" />
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<header class="top"><a class="logo" href="/"><span class="mark">FB</span> Figma Bridge <span class="tag">Cloud</span></a><nav><a href="/">Home</a><a href="/#pricing">Pricing</a><a href="/llms.txt">llms.txt</a><a href="https://github.com/Toxanetoxa/figma-bridge">GitHub</a></nav></header>
+<main class="section" style="max-width:900px;border-top:0;padding-top:30px">
+<div class="eyebrow">Documentation</div>
+<h1 style="font-size:44px">Connect Figma in 3 steps</h1>
+<p class="lead">Figma Bridge Cloud hosts the relay server. You install the plugin, add an API key and connect your own LLM key (BYOK). The plugin stays open in Figma Desktop while an agent generates.</p>
+
+<h2 style="font-size:24px;margin-top:34px">1. Account &amp; API key</h2>
+<ol class="steps"><li>Create a free account on the <a href="/" style="color:var(--accent)">home page</a>.</li><li>In the dashboard, under <b>Connect plugin</b>, create an API key and copy the <code>fb_live_...</code> value (shown once).</li></ol>
+
+<h2 style="font-size:24px;margin-top:30px">2. Import the Figma plugin</h2>
+<ol class="steps">
+<li>Download or clone <a href="https://github.com/Toxanetoxa/figma-bridge" style="color:var(--accent)">Toxanetoxa/figma-bridge</a>.</li>
+<li>In Figma Desktop: <b>Plugins → Development → Import plugin from manifest…</b> and select <code>packages/plugin/manifest.json</code>.</li>
+<li>Run <b>Figma Bridge</b>, choose mode <b>Cloud</b>, keep URL <code>https://figma-bridge-cloud.fly.dev</code> and paste your API key.</li>
+</ol>
+
+<h2 style="font-size:24px;margin-top:30px">3. Connect your LLM</h2>
+<ol class="steps">
+<li>In the dashboard section <b>Your LLM (BYOK)</b>, enter an OpenAI-compatible Base URL (e.g. <code>https://api.openai.com/v1</code>), model and API key.</li>
+<li>Type a prompt in <b>Generate in Figma</b> and press Generate. The plugin executes the generated Plugin API code in your open file; the result and screenshot appear in the dashboard.</li>
+</ol>
+
+<h2 style="font-size:24px;margin-top:30px">REST API for agents</h2>
+<p class="lead small">Use an API key as <code>Authorization: Bearer fb_live_...</code>.</p>
+<pre class="result">POST /api/commands        {"builtin":"whoami"}  or  {"code":"return figma.currentPage.name"}
+GET  /api/commands/:id    → status, result, screenshotUrl
+POST /api/plugin/poll     plugin polling endpoint (used by plugin)
+POST /api/plugin/result   plugin result endpoint
+POST /api/ai/generate     {"prompt":"..."} (session cookie; uses saved LLM config)
+GET  /api/me, /api/keys, /api/billing/plans, /api/billing/invoices</pre>
+
+<h2 style="font-size:24px;margin-top:30px">Pricing</h2>
+<p class="lead small">Free — 100 actions/month. Starter — $5/month (3,000 actions). Pro — $15/month (15,000 actions). Paid in USDC on Solana to Phantom wallet <code>3qu9Wh2mifE6wBrKbWQL9ydTWEyDQSp5kwjg28JqmEXG</code>. LLM usage is paid to your provider (BYOK). Sponsorship: $3/$5/$10/$25 USDC on the home page.</p>
+
+<h2 style="font-size:24px;margin-top:30px">Local / open-source mode</h2>
+<p class="lead small">No cloud required: <code>pnpm --filter figma-plugin-bridge start</code> runs the daemon on <code>localhost:3927</code>; CLI and MCP adapter are in the same repo. See GitHub README.</p>
+<p class="lead small">For AI crawlers: see <a href="/llms.txt" style="color:var(--accent)">/llms.txt</a>.</p>
+</main>
+<footer class="foot"><div>© 2026 Figma Bridge · <a href="https://github.com/Toxanetoxa/figma-bridge">GitHub</a> · <a href="/">Home</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></div></footer>
+</body>
+</html>

@@ -6,6 +6,22 @@
 <title>Figma Bridge Cloud — AI agent for your Figma files</title>
 <meta name="description" content="Hosted relay between your AI agent and Figma Desktop. Bring your own LLM key, keep your design system, pay as you go." />
 <link rel="stylesheet" href="/styles.css" />
+<meta name="keywords" content="Figma AI, Figma MCP, MCP for Figma, AI agent for Figma, Figma plugin automation, BYOK LLM, OpenAI Figma, Claude Figma, OpenRouter Figma, Figma layout generator, auto layout generator, design system automation, Figma plugin API" />
+<meta name="author" content="Antonio Sotnik" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://figma-bridge-cloud.fly.dev/" />
+<link rel="alternate" type="text/plain" href="/llms.txt" title="LLM / AI agent instructions" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Figma Bridge Cloud" />
+<meta property="og:title" content="Figma Bridge Cloud — AI agent inside your Figma files" />
+<meta property="og:description" content="Hosted relay between your AI agent and Figma Desktop. Bring your own LLM key, generate real auto-layout frames, pay $5/mo in USDC." />
+<meta property="og:url" content="https://figma-bridge-cloud.fly.dev/" />
+<meta property="og:image" content="https://figma-bridge-cloud.fly.dev/og.svg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Figma Bridge Cloud — AI agent inside Figma" />
+<meta name="twitter:description" content="Use your own LLM key to generate real Figma frames through our hosted plugin bridge. Open-source core, crypto pricing." />
+<meta name="twitter:image" content="https://figma-bridge-cloud.fly.dev/og.svg" />
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://github.com/Toxanetoxa/figma-bridge#org", "name": "Figma Bridge", "url": "https://github.com/Toxanetoxa/figma-bridge", "sameAs": ["https://github.com/Toxanetoxa/figma-bridge"]}, {"@type": "WebSite", "@id": "https://figma-bridge-cloud.fly.dev/#website", "url": "https://figma-bridge-cloud.fly.dev/", "name": "Figma Bridge Cloud", "description": "Hosted relay between AI agents and Figma Desktop"}, {"@type": "SoftwareApplication", "name": "Figma Bridge Cloud", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web, Figma Desktop plugin", "url": "https://figma-bridge-cloud.fly.dev/", "description": "AI agent bridge for Figma Desktop: bring your own LLM API key and generate real auto-layout frames via a hosted plugin relay.", "featureList": ["Hosted plugin relay", "Bring your own OpenAI-compatible LLM", "Real Figma Plugin API execution", "Screenshots and history", "Open-source self-hosted core", "MCP and REST command API"], "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Starter", "price": "5", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro", "price": "15", "priceCurrency": "USD"}]}]}</script>
 </head>
 <body>
 <header class="top">
@@ -14,6 +30,8 @@
     <a href="#features">Features</a>
     <a href="#pricing">Pricing</a>
     <a href="#sponsor">Sponsor</a>
+    <a href="#faq">FAQ</a>
+    <a href="/docs">Docs</a>
     <button id="navAuth" class="btn ghost">Sign in</button>
   </nav>
 </header>
@@ -61,6 +79,19 @@
     <p class="lead small">Figma Bridge is maintained in the open. If it saves you time, you can tip in USDC on Solana — every beer keeps the server alive.</p>
     <div id="tipGrid" class="tips"></div>
     <p class="wallet">Wallet: <code id="walletAddress">not configured yet</code> <button id="copyWallet" class="btn ghost small">Copy</button></p>
+  </section>
+
+  <section id="faq" class="section">
+    <div class="eyebrow">FAQ</div>
+    <h2>Questions &amp; answers</h2>
+    <div class="faq">
+      <details open><summary>What is Figma Bridge Cloud?</summary><p>A hosted relay between your AI agent or LLM and Figma Desktop. The plugin executes real Figma Plugin API commands, so you get editable frames, auto-layout and text styles instead of a flat mockup image.</p></details>
+      <details><summary>How is it different from Figma MCP or Figma AI?</summary><p>We are model-agnostic and two-way: use your own OpenAI, Anthropic, OpenRouter or local Ollama key, pay for the bridge instead of per-seat AI, and either use our cloud or self-host the MIT open-source core.</p></details>
+      <details><summary>Do I need my own LLM API key?</summary><p>Yes — bring your own key (BYOK). The key is encrypted at rest on the server, and LLM usage is billed by your provider directly, so there is no token markup.</p></details>
+      <details><summary>How much does it cost?</summary><p>Free: 100 actions/month. Starter: $5/month for 3,000 actions. Pro: $15/month for 15,000 actions. Paid plans are billed in USDC on Solana to our Phantom wallet.</p></details>
+      <details><summary>How do I connect Figma?</summary><p>Import <code>packages/plugin/manifest.json</code> in Figma Desktop (Plugins → Development → Import plugin from manifest), open Figma Bridge, switch to Cloud, paste your API key from the dashboard. Keep the plugin window open while generating.</p></details>
+      <details><summary>Is there an open-source / self-hosted version?</summary><p>Yes, the core CLI, MCP adapter and plugin are MIT-licensed on <a href="https://github.com/Toxanetoxa/figma-bridge">GitHub</a>. You can run the local bridge or self-host the cloud package.</p></details>
+    </div>
   </section>
 
   <section id="how" class="section">
@@ -122,6 +153,11 @@
     </section>
   </div>
 </main>
+
+<footer class="foot">
+  <div>© 2026 Figma Bridge · <a href="https://github.com/Toxanetoxa/figma-bridge">GitHub</a> · <a href="/docs">Docs</a> · <a href="/llms.txt">llms.txt</a> · <a href="/sitemap.xml">Sitemap</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a></div>
+  <div class="muted">Not affiliated with Figma, Inc. Figma is a trademark of Figma, Inc.</div>
+</footer>
 
 <div id="modal" class="modal" hidden>
   <div class="modalbox">

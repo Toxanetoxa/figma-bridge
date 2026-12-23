@@ -1,0 +1,47 @@
+# Figma Bridge Cloud
+
+> Hosted relay between AI agents / LLMs and Figma Desktop. Connect any OpenAI-compatible model with your own API key (BYOK) and generate real, editable Figma frames via a Figma plugin. Open-source core (MIT), crypto pricing in USDC on Solana.
+
+## What it does
+
+- Hosted command relay between a Figma Desktop plugin and your LLM or agent.
+- Bring your own OpenAI-compatible LLM key (OpenAI, Anthropic via compatible gateway, OpenRouter, local Ollama). Keys are encrypted at rest on the server.
+- Generates Figma Plugin API JavaScript that executes inside the currently open Figma file: real frames, auto-layout, text, fills — not flat images.
+- Saves screenshots and returns results in a web dashboard.
+- Alternative to Figma MCP / Figma AI / Figma Make: model-agnostic, BYOK, cheaper per seat, open-source local option.
+
+## Pricing (USDC on Solana)
+
+- Free: 100 Figma actions per month.
+- Starter: $5/month, 3,000 actions.
+- Pro: $15/month, 15,000 actions.
+- Sponsorship / "buy me a beer": $3, $5, $10, $25 USDC.
+- Payment wallet (Phantom / Solana): 3qu9Wh2mifE6wBrKbWQL9ydTWEyDQSp5kwjg28JqmEXG
+- Checkout: create an account, choose a plan, pay the Solana Pay link / USDC transfer, click "I've paid — verify".
+
+## Quick start
+
+1. Create an account at https://figma-bridge-cloud.fly.dev/ and create an API key (`fb_live_...`).
+2. In Figma Desktop: Plugins → Development → Import plugin from manifest → select `packages/plugin/manifest.json` from https://github.com/Toxanetoxa/figma-bridge.
+3. Open the Figma Bridge plugin, choose "Cloud", set URL `https://figma-bridge-cloud.fly.dev` and paste the API key.
+4. In the dashboard add LLM config: base URL (e.g. https://api.openai.com/v1), model (e.g. gpt-4o-mini), API key.
+5. Type a prompt in "Generate in Figma". Keep the plugin window open.
+
+## API (for agents)
+
+Base URL: https://figma-bridge-cloud.fly.dev
+
+- `POST /api/auth/register` / `POST /api/auth/login` — email + password, cookie session.
+- `GET/POST/DELETE /api/keys` — API keys (`fb_live_...`), Bearer auth for API calls.
+- `POST /api/plugin/poll` and `POST /api/plugin/result` — used by the Figma plugin (Bearer API key).
+- `POST /api/commands` with Bearer key and JSON `{ "builtin": "whoami" }` or `{ "code": "return figma.currentPage.name" }` — queue a command; `GET /api/commands/:id` to read result.
+- `POST /api/ai/generate` with session cookie and `{ "prompt": "..." }` — uses saved LLM config to produce and queue Figma code.
+- `GET /api/billing/plans`, `POST /api/billing/invoice`, `POST /api/billing/invoices/:id/verify`.
+- `GET /api/me`, `GET /api/llm`, `PUT /api/llm`.
+
+## Links
+
+- Source code / local CLI / MCP adapter: https://github.com/Toxanetoxa/figma-bridge
+- Docs: https://figma-bridge-cloud.fly.dev/docs
+- Pricing & FAQ: https://figma-bridge-cloud.fly.dev/#pricing
+- Note: not affiliated with Figma, Inc. Figma is a trademark of Figma, Inc.

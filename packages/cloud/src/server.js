@@ -297,12 +297,14 @@ async function route(req, res) {
     } catch (e) { return json(res, e.status || 400, { error: e.message }); }
   }
   if (method === "GET") {
-    const name = path === "/" ? "index.html" : path.slice(1);
+    let name = path === "/" ? "index.html" : path.slice(1);
+    if (!name.includes(".")) name += ".html";
     if (/^[a-z0-9._-]+$/i.test(name)) {
       try {
         const data = await readFile(join(PUBLIC_DIR, name));
-        const type = name.endsWith(".html") ? "text/html; charset=utf-8" : name.endsWith(".css") ? "text/css; charset=utf-8" : name.endsWith(".js") ? "text/javascript; charset=utf-8" : "application/octet-stream";
-        res.writeHead(200, { "content-type": type, "cache-control": "no-cache" }); return res.end(data);
+        const ext = name.split(".").pop();
+        const types = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8", js: "text/javascript; charset=utf-8", txt: "text/plain; charset=utf-8", xml: "application/xml; charset=utf-8", json: "application/json; charset=utf-8", svg: "image/svg+xml", png: "image/png" };
+        res.writeHead(200, { "content-type": types[ext] || "application/octet-stream", "cache-control": "no-cache" }); return res.end(data);
       } catch { /* fallthrough 404 */ }
     }
   }
