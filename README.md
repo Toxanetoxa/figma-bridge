@@ -4,6 +4,11 @@
 
 > **No Figma Dev Mode required.** Figma Bridge uses the normal Figma editor and plugin API — you do **not** need a Dev Mode seat or a paid Dev Mode subscription. `Plugins → Development → Import plugin from manifest…` is simply Figma’s menu for importing local plugin builds, not Dev Mode.
 
+### ⭐ Enjoying Figma Bridge? Star the repo!
+
+If Figma Bridge saves you time, please **[star the repository](https://github.com/Toxanetoxa/figma-bridge/stargazers)** — it helps designers, developers and AI builders discover the project. Sponsorship / “buy me a beer” in USDC on Solana: `3qu9Wh2mifE6wBrKbWQL9ydTWEyDQSp5kwjg28JqmEXG`.
+
+
 Local bridge between your terminal / AI agents and a **Figma Desktop plugin**. Run a tiny daemon on `127.0.0.1:3927`, keep a Figma plugin window open, and execute JavaScript or built-in commands in the currently open Figma file.
 
 > Not affiliated with Figma, Inc. Use at your own risk — the plugin executes arbitrary code in your open Figma file.
