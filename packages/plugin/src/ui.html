@@ -4,13 +4,13 @@
 <meta charset="utf-8" />
 <style>
   *{box-sizing:border-box}body{margin:0;padding:14px;background:#0d0d10;color:#f4f4f5;font:12px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-  h1{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14px}.dot{width:8px;height:8px;border-radius:50%;background:#f59e0b;flex:none}.dot.ok{background:#22c55e}.dot.err{background:#ef4444}
+  h1{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:14px}.brandlogo{width:22px;height:22px;border-radius:7px;flex:none}.dot{width:8px;height:8px;border-radius:50%;background:#f59e0b;flex:none}.dot.ok{background:#22c55e}.dot.err{background:#ef4444}
   label{display:block;margin-top:8px;color:#a1a1aa;font-size:11px}input,select{width:100%;margin-top:3px;padding:6px 8px;border:1px solid #2a2a31;border-radius:7px;background:#17171c;color:#f4f4f5;font:inherit;outline:none}input:focus,select:focus{border-color:#f97316}
   button{margin-top:10px;width:100%;padding:7px 10px;border:0;border-radius:7px;background:#f97316;color:#160b03;font-weight:700;cursor:pointer}.hint{margin-top:10px;color:#71717a;font-size:10.5px;line-height:1.5}#status{margin-top:10px;padding:8px;border-radius:7px;background:#17171c;color:#d4d4d8;min-height:34px}[hidden]{display:none!important}
 </style>
 </head>
 <body>
-  <h1><span id="dot" class="dot"></span>Figma Bridge</h1>
+  <h1><svg class="brandlogo" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="bg" x1="8" y1="4" x2="56" y2="62" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F8927F"/><stop offset=".52" stop-color="#E8705F"/><stop offset="1" stop-color="#D24A40"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="17" fill="url(#bg)"/><path d="M14 46V37.5C14 27 21.8 18.5 32 18.5C42.2 18.5 50 27 50 37.5V46M11 47H53" fill="none" stroke="#F7EDDD" stroke-width="5.6" stroke-linecap="round"/><circle cx="32" cy="18.5" r="4.2" fill="#FFE2B4"/></svg><span id="dot" class="dot"></span>Figma Bridge</h1>
   <div id="status">Connecting…</div>
   <label>Mode<select id="mode"><option value="local">Local daemon (localhost:3927)</option><option value="cloud">Figma Bridge Cloud</option></select></label>
   <div id="localBox">

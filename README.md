@@ -1,5 +1,7 @@
 # Figma Bridge
 
+<img src="assets/logo-wordmark.svg" width="360" alt="Figma Bridge Cloud" />
+
 Local bridge between your terminal / AI agents and a **Figma Desktop plugin**. Run a tiny daemon on `127.0.0.1:3927`, keep a Figma plugin window open, and execute JavaScript or built-in commands in the currently open Figma file.
 
 > Not affiliated with Figma, Inc. Use at your own risk — the plugin executes arbitrary code in your open Figma file.

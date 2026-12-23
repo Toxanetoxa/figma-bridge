@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 76" width="460" height="76" role="img" aria-label="Figma Bridge Cloud">
+  <defs>
+    <linearGradient id="t" x1="8" y1="4" x2="56" y2="62" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F8927F"/><stop offset=".52" stop-color="#E8705F"/><stop offset="1" stop-color="#D24A40"/></linearGradient>
+  </defs>
+  <rect width="460" height="76" rx="16" fill="#09090B"/>
+  <rect x="8" y="8" width="60" height="60" rx="17" fill="url(#t)"/>
+  <path d="M20 52V43.5C20 33 27.8 24.5 38 24.5C48.2 24.5 56 33 56 43.5V52M17 53H59" fill="none" stroke="#F7EDDD" stroke-width="5.6" stroke-linecap="round"/>
+  <circle cx="38" cy="24.5" r="4.2" fill="#FFE2B4"/>
+  <text x="88" y="48" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="27" font-weight="800" fill="#F5F2ED" letter-spacing="-0.6">Figma Bridge</text>
+  <rect x="288" y="26" width="76" height="24" rx="12" fill="#2A1A18" stroke="#4A2620"/>
+  <text x="326" y="42.5" font-family="Manrope, Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="800" fill="#E8705F" letter-spacing="1.8" text-anchor="middle">CLOUD</text>
+</svg>

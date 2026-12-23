@@ -1,0 +1,14 @@
+{
+  "name": "Figma Bridge Cloud",
+  "short_name": "Figma Bridge",
+  "description": "Hosted relay between AI agents and Figma Desktop",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090B",
+  "theme_color": "#E8705F",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
