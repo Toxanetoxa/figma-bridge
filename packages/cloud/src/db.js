@@ -40,5 +40,6 @@ db.exec(`
   CREATE TABLE IF NOT EXISTS wallet_events (
     signature TEXT PRIMARY KEY, amount_cents INTEGER NOT NULL, created_at TEXT NOT NULL, notified_at TEXT
   );
+  CREATE TABLE IF NOT EXISTS app_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
   CREATE INDEX IF NOT EXISTS usage_user_idx ON usage_events (user_id, created_at);
 `);

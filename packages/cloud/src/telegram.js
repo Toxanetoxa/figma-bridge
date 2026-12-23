@@ -17,13 +17,22 @@ async function tg(method, payload) {
   }
 }
 
+function savedChatId() {
+  try { return db.prepare("SELECT value FROM app_settings WHERE key = 'telegram_chat_id'").get()?.value || ""; }
+  catch { return ""; }
+}
+
+export function activeTelegramChatId() {
+  return config.telegramChatId || savedChatId();
+}
+
 export function telegramEnabled() {
-  return Boolean(config.telegramToken && config.telegramChatId);
+  return Boolean(config.telegramToken && activeTelegramChatId());
 }
 
 export async function sendTelegram(text) {
   if (!telegramEnabled()) return false;
-  const result = await tg("sendMessage", { chat_id: config.telegramChatId, text, parse_mode: "HTML", disable_web_page_preview: true });
+  const result = await tg("sendMessage", { chat_id: activeTelegramChatId(), text, parse_mode: "HTML", disable_web_page_preview: true });
   return Boolean(result?.ok);
 }
 
@@ -64,9 +73,15 @@ export function startTelegramBot() {
         if (!msg?.chat?.id) continue;
         const text = String(msg.text || "").trim().toLowerCase();
         if (text.startsWith("/start") || text.startsWith("/chatid")) {
+          if (!config.telegramChatId && !savedChatId()) {
+            db.prepare("INSERT INTO app_settings (key, value) VALUES ('telegram_chat_id', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value").run(String(msg.chat.id));
+          }
+          const bound = activeTelegramChatId() === String(msg.chat.id);
           await tg("sendMessage", {
             chat_id: msg.chat.id,
-            text: `Figma Bridge bot connected.\nYour chat id: ${msg.chat.id}\n\nAdd this to the server secrets:\nTELEGRAM_CHAT_ID=${msg.chat.id}`,
+            text: bound
+              ? `✅ Figma Bridge bot connected.\nYou will receive notifications about new crypto payments here (chat id ${msg.chat.id}).`
+              : `Your chat id: ${msg.chat.id}. Another chat is already connected to this bot.`,
           });
         }
       }
