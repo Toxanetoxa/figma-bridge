@@ -1,0 +1,13 @@
+{
+  "name": "Figma Bridge",
+  "id": "142857142857142859",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "devAllowedDomains": ["http://localhost:3927", "http://127.0.0.1:3927"]
+  }
+}

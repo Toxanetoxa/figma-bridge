@@ -1,0 +1,11 @@
+{
+  "name": "@figma-bridge/plugin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Figma Desktop plugin for figma-bridge (local command runner).",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "build": "node build.js"
+  }
+}

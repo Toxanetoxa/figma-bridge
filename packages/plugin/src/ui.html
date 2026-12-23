@@ -1,0 +1,77 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; padding:14px; background:#0d0d10; color:#f4f4f5; font:12px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+  h1 { display:flex; align-items:center; gap:8px; margin:0 0 10px; font-size:14px; }
+  .dot { width:8px; height:8px; border-radius:50%; background:#f59e0b; flex:none; }
+  .dot.ok { background:#22c55e; } .dot.err { background:#ef4444; }
+  label { display:block; margin-top:8px; color:#a1a1aa; font-size:11px; }
+  input { width:100%; margin-top:3px; padding:6px 8px; border:1px solid #2a2a31; border-radius:7px; background:#17171c; color:#f4f4f5; font:inherit; outline:none; }
+  input:focus { border-color:#f97316; }
+  button { margin-top:10px; width:100%; padding:7px 10px; border:0; border-radius:7px; background:#f97316; color:#160b03; font-weight:700; cursor:pointer; }
+  .hint { margin-top:10px; color:#71717a; font-size:10.5px; line-height:1.5; }
+  #status { margin-top:10px; padding:8px; border-radius:7px; background:#17171c; color:#d4d4d8; min-height:34px; }
+</style>
+</head>
+<body>
+  <h1><span id="dot" class="dot"></span>Figma Bridge</h1>
+  <div id="status">Connecting to localhost:3927…</div>
+  <label>Bridge token (optional)
+    <input id="token" type="password" placeholder="FIGMA_BRIDGE_TOKEN" autocomplete="off" />
+  </label>
+  <label>Port (manifest whitelist defaults to 3927)
+    <input id="port" type="number" min="1" max="65535" value="3927" />
+  </label>
+  <button id="save">Save &amp; reconnect</button>
+  <div class="hint">Keep this plugin window open while your agent or CLI runs commands. Start the daemon with <b>figma-bridge start</b>.</div>
+  <script>
+    const dot = document.getElementById("dot");
+    const statusEl = document.getElementById("status");
+    const tokenEl = document.getElementById("token");
+    const portEl = document.getElementById("port");
+    let port = Number(localStorage.getItem("figmaBridgePort") || 3927);
+    let token = localStorage.getItem("figmaBridgeToken") || "";
+    portEl.value = String(port); tokenEl.value = token;
+    let busy = false;
+    document.getElementById("save").onclick = () => {
+      port = Math.max(1, Math.min(65535, Number(portEl.value) || 3927));
+      token = tokenEl.value.trim();
+      localStorage.setItem("figmaBridgePort", String(port));
+      localStorage.setItem("figmaBridgeToken", token);
+      busy = false; statusEl.textContent = "Reconnecting…";
+    };
+    window.onmessage = async (event) => {
+      const msg = event.data && event.data.pluginMessage;
+      if (!msg || msg.type !== "result") return;
+      busy = false;
+      statusEl.textContent = (msg.ok ? "✓ Done " : "✗ Error ") + msg.id;
+      try {
+        await fetch("http://localhost:" + port + "/result" + (token ? "?token=" + encodeURIComponent(token) : ""), {
+          method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(msg),
+        });
+      } catch (e) {}
+    };
+    async function poll() {
+      if (!busy) {
+        try {
+          const url = "http://localhost:" + port + "/poll?t=" + Date.now() + (token ? "&token=" + encodeURIComponent(token) : "");
+          const res = await fetch(url, { cache: "no-store" });
+          if (res.status === 401) { dot.className = "dot err"; statusEl.textContent = "Unauthorized — token mismatch"; }
+          else {
+            const d = await res.json();
+            if (d && d.id) {
+              busy = true; dot.className = "dot ok"; statusEl.textContent = "Executing " + d.id + "…";
+              parent.postMessage({ pluginMessage: { type: "exec", id: d.id, code: d.code, builtin: d.builtin, args: d.args } }, "*");
+            } else { dot.className = "dot ok"; statusEl.textContent = "Ready · " + new Date().toLocaleTimeString(); }
+          }
+        } catch (e) { dot.className = "dot"; statusEl.textContent = "Bridge offline on localhost:" + port + " — retrying…"; }
+      }
+      setTimeout(poll, 300);
+    }
+    poll();
+  </script>
+</body>
+</html>
