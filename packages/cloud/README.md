@@ -1,5 +1,7 @@
 # Figma Bridge Cloud
 
+> **No Figma Dev Mode required** — users work in the normal Figma editor; no Dev Mode seat or paid Dev Mode subscription is needed. The plugin is imported once via `Plugins → Development → Import plugin from manifest…` (just Figma’s local plugin import menu).
+
 Hosted relay, dashboard and crypto billing for Figma Bridge. Small Node.js server with SQLite (Node's built-in `node:sqlite`) — runs fine on a $5 VPS.
 
 ## Features

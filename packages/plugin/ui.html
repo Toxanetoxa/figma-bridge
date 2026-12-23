@@ -31,7 +31,7 @@
     $("cloudUrl").value = saved("fbCloudUrl", "https://figma-bridge-cloud-app.fly.dev"); $("apiKey").value = saved("fbApiKey", "");
     function sync() {
       const cloud = mode.value === "cloud"; $("localBox").hidden = cloud; $("cloudBox").hidden = !cloud;
-      $("hint").innerHTML = cloud ? 'Cloud mode: paste an API key from the <b>Figma Bridge Cloud</b> dashboard. Keep this plugin open.' : 'Local mode: run <b>figma-bridge start</b> on your machine. Keep this plugin open.';
+      $("hint").innerHTML = cloud ? 'Cloud mode: paste an API key from the <b>Figma Bridge Cloud</b> dashboard. No Figma Dev Mode needed — keep this plugin open.' : 'Local mode: run <b>figma-bridge start</b> on your machine. No Figma Dev Mode needed — keep this plugin open.';
     }
     sync(); mode.onchange = () => { sync(); busy = false; };
     $("save").onclick = () => {

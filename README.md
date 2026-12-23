@@ -2,12 +2,15 @@
 
 <img src="assets/logo-wordmark.svg" width="360" alt="Figma Bridge Cloud" />
 
+> **No Figma Dev Mode required.** Figma Bridge uses the normal Figma editor and plugin API — you do **not** need a Dev Mode seat or a paid Dev Mode subscription. `Plugins → Development → Import plugin from manifest…` is simply Figma’s menu for importing local plugin builds, not Dev Mode.
+
 Local bridge between your terminal / AI agents and a **Figma Desktop plugin**. Run a tiny daemon on `127.0.0.1:3927`, keep a Figma plugin window open, and execute JavaScript or built-in commands in the currently open Figma file.
 
 > Not affiliated with Figma, Inc. Use at your own risk — the plugin executes arbitrary code in your open Figma file.
 
 ## Why
 
+- **No Figma Dev Mode required** — works in the normal Figma editor with the regular plugin API.
 - **No remote MCP dependency** — works with a local Figma Desktop file, including dev plugins.
 - **CLI + MCP** — call it from shell scripts or expose tools to AI clients (OpenCode, Claude Desktop, Cursor, etc.).
 - **Screenshots** — export any node as PNG and get a local file path back.
@@ -33,7 +36,7 @@ pnpm start          # starts the daemon on http://127.0.0.1:3927
 
 1. Open any file in **Figma Desktop**.
 2. `Plugins → Development → Import plugin from manifest…`
-3. Select `packages/plugin/manifest.json`.
+3. Select `packages/plugin/manifest.json` (no Figma Dev Mode needed — this is just the plugin import menu).
 4. Run the **Figma Bridge** plugin and keep its window open.
 5. In another terminal:
 

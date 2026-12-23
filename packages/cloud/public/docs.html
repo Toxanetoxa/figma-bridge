@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Docs — Figma Bridge Cloud</title>
-<meta name="description" content="Figma Bridge Cloud documentation: connect the Figma plugin, create API keys, configure an OpenAI-compatible LLM, use the REST command API and pricing." />
+<meta name="description" content="Figma Bridge Cloud documentation — no Figma Dev Mode required. Connect the Figma plugin, create API keys, configure an OpenAI-compatible LLM, use the REST command API and pricing." />
 <link rel="canonical" href="https://figma-bridge-cloud-app.fly.dev/docs" />
 <link rel="stylesheet" href="/styles.css" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><meta name="theme-color" content="#E8705F" />
@@ -14,6 +14,7 @@
 <div class="eyebrow">Documentation</div>
 <h1 style="font-size:44px">Connect Figma in 3 steps</h1>
 <p class="lead">Figma Bridge Cloud hosts the relay server. You install the plugin, add an API key and connect your own LLM key (BYOK). The plugin stays open in Figma Desktop while an agent generates.</p>
+<p class="lead small" style="margin-top:14px;padding:11px 14px;border:1px solid rgba(76,195,138,.3);border-radius:11px;background:rgba(76,195,138,.07);color:#9DE5BF"><b>No Figma Dev Mode required.</b> Works in the normal Figma editor — no Dev Mode seat or paid Dev Mode subscription. “Plugins → Development → Import plugin from manifest…” is just Figma’s menu for importing local plugin builds.</p>
 
 <h2 style="font-size:24px;margin-top:34px">1. Account &amp; API key</h2>
 <ol class="steps"><li>Create a free account on the <a href="/" style="color:var(--accent)">home page</a>.</li><li>In the dashboard, under <b>Connect plugin</b>, create an API key and copy the <code>fb_live_...</code> value (shown once).</li></ol>
@@ -21,7 +22,7 @@
 <h2 style="font-size:24px;margin-top:30px">2. Import the Figma plugin</h2>
 <ol class="steps">
 <li>Download or clone <a href="https://github.com/Toxanetoxa/figma-bridge" style="color:var(--accent)">Toxanetoxa/figma-bridge</a>.</li>
-<li>In Figma Desktop: <b>Plugins → Development → Import plugin from manifest…</b> and select <code>packages/plugin/manifest.json</code>.</li>
+<li>In Figma Desktop: <b>Plugins → Development → Import plugin from manifest…</b> and select <code>packages/plugin/manifest.json</code>. No Figma Dev Mode needed — this menu just imports the plugin.</li>
 <li>Run <b>Figma Bridge</b>, choose mode <b>Cloud</b>, keep URL <code>https://figma-bridge-cloud-app.fly.dev</code> and paste your API key.</li>
 </ol>
 

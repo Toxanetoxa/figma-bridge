@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Figma Bridge Cloud — AI agent for your Figma files</title>
-<meta name="description" content="Hosted relay between your AI agent and Figma Desktop. Bring your own LLM key, keep your design system, pay as you go." />
+<meta name="description" content="Hosted relay between your AI agent and Figma Desktop. No Figma Dev Mode required. Bring your own LLM key, generate real auto-layout frames, pay $5/mo in USDC." />
 <link rel="stylesheet" href="/styles.css" />
 <meta name="keywords" content="Figma AI, Figma MCP, MCP for Figma, AI agent for Figma, Figma plugin automation, BYOK LLM, OpenAI Figma, Claude Figma, OpenRouter Figma, Figma layout generator, auto layout generator, design system automation, Figma plugin API" />
 <meta name="author" content="Antonio Sotnik" />
@@ -14,14 +14,14 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Figma Bridge Cloud" />
 <meta property="og:title" content="Figma Bridge Cloud — AI agent inside your Figma files" />
-<meta property="og:description" content="Hosted relay between your AI agent and Figma Desktop. Bring your own LLM key, generate real auto-layout frames, pay $5/mo in USDC." />
+<meta property="og:description" content="Hosted relay between your AI agent and Figma Desktop — no Figma Dev Mode required. Bring your own LLM key, generate real auto-layout frames, pay $5/mo in USDC." />
 <meta property="og:url" content="https://figma-bridge-cloud-app.fly.dev/" />
 <meta property="og:image" content="https://figma-bridge-cloud-app.fly.dev/og.svg" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Figma Bridge Cloud — AI agent inside Figma" />
-<meta name="twitter:description" content="Use your own LLM key to generate real Figma frames through our hosted plugin bridge. Open-source core, crypto pricing." />
+<meta name="twitter:description" content="Use your own LLM key to generate real Figma frames through our hosted plugin bridge. No Dev Mode required. Open-source core, crypto pricing." />
 <meta name="twitter:image" content="https://figma-bridge-cloud-app.fly.dev/og.svg" />
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://github.com/Toxanetoxa/figma-bridge#org", "name": "Figma Bridge", "url": "https://github.com/Toxanetoxa/figma-bridge", "sameAs": ["https://github.com/Toxanetoxa/figma-bridge"]}, {"@type": "WebSite", "@id": "https://figma-bridge-cloud-app.fly.dev/#website", "url": "https://figma-bridge-cloud-app.fly.dev/", "name": "Figma Bridge Cloud", "description": "Hosted relay between AI agents and Figma Desktop"}, {"@type": "SoftwareApplication", "name": "Figma Bridge Cloud", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web, Figma Desktop plugin", "url": "https://figma-bridge-cloud-app.fly.dev/", "description": "AI agent bridge for Figma Desktop: bring your own LLM API key and generate real auto-layout frames via a hosted plugin relay.", "featureList": ["Hosted plugin relay", "Bring your own OpenAI-compatible LLM", "Real Figma Plugin API execution", "Screenshots and history", "Open-source self-hosted core", "MCP and REST command API"], "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Starter", "price": "5", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro", "price": "15", "priceCurrency": "USD"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://github.com/Toxanetoxa/figma-bridge#org", "name": "Figma Bridge", "url": "https://github.com/Toxanetoxa/figma-bridge", "sameAs": ["https://github.com/Toxanetoxa/figma-bridge"]}, {"@type": "WebSite", "@id": "https://figma-bridge-cloud-app.fly.dev/#website", "url": "https://figma-bridge-cloud-app.fly.dev/", "name": "Figma Bridge Cloud", "description": "Hosted relay between AI agents and Figma Desktop"}, {"@type": "SoftwareApplication", "name": "Figma Bridge Cloud", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web, Figma Desktop plugin", "url": "https://figma-bridge-cloud-app.fly.dev/", "description": "AI agent bridge for Figma Desktop with no Figma Dev Mode required: bring your own LLM API key and generate real auto-layout frames via a hosted plugin relay.", "featureList": ["Hosted plugin relay", "Bring your own OpenAI-compatible LLM", "No Figma Dev Mode required", "Real Figma Plugin API execution", "Screenshots and history", "Open-source self-hosted core", "MCP and REST command API"], "offers": [{"@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Starter", "price": "5", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro", "price": "15", "priceCurrency": "USD"}]}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" /><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" /><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link rel="manifest" href="/site.webmanifest" /><meta name="theme-color" content="#E8705F" />
 </head>
@@ -48,13 +48,15 @@
     <div class="hero-grid" aria-hidden="true"></div>
     <div class="hero-copy">
       <div class="eyebrow reveal"><span class="pulse"></span> Hosted relay · BYOK · MCP-ready</div>
+      <div class="nomode reveal"><span>✓</span> No Figma Dev Mode or paid Dev Mode seat required</div>
       <h1 class="reveal">Your AI agent's<br/><em>hands</em> inside Figma.</h1>
-      <p class="lead reveal">No local daemon. Connect your own LLM key to our hosted plugin relay and generate real, editable auto-layout frames — with your design system, at a fraction of the cost.</p>
+      <p class="lead reveal">No local daemon, no Figma Dev Mode. Connect your own LLM key to our hosted plugin relay and generate real, editable auto-layout frames — with your design system, at a fraction of the cost.</p>
       <div class="cta reveal">
         <button id="heroStart" class="btn primary big">Start free <span>→</span></button>
         <a href="#pricing" class="btn ghost big">See pricing</a>
       </div>
       <div class="trustline reveal">
+        <span><i>✓</i> No Figma Dev Mode needed — works in the normal editor</span>
         <span><i>✓</i> BYO OpenAI / Anthropic / OpenRouter / Ollama</span>
         <span><i>✓</i> Real Figma plugin API</span>
         <span><i>✓</i> Open-source core</span>
@@ -117,7 +119,7 @@
     <div class="grid features">
       <article class="feature reveal"><span class="num">01</span><div class="ficon">⇄</div><h3>Hosted relay</h3><p>We keep the queue, keys, screenshots and plugin connection online. Nothing to install or babysit on your machine.</p></article>
       <article class="feature reveal"><span class="num">02</span><div class="ficon">✳</div><h3>Bring your own model</h3><p>Use any OpenAI-compatible endpoint — OpenAI, OpenRouter, local Ollama. You pay your provider directly, no token markup.</p></article>
-      <article class="feature reveal"><span class="num">03</span><div class="ficon">▣</div><h3>Real plugin API</h3><p>Frames, auto-layout, components, text styles — actual editable Figma nodes, not generated screenshots or flat mockups.</p></article>
+      <article class="feature reveal"><span class="num">03</span><div class="ficon">▣</div><h3>Real plugin API</h3><p>Frames, auto-layout, components, text styles — actual editable Figma nodes, not generated screenshots or flat mockups. No Figma Dev Mode needed.</p></article>
       <article class="feature reveal"><span class="num">04</span><div class="ficon">⌘</div><h3>MCP + REST ready</h3><p>Drive it from your own agent via API keys, scripts or the local MCP adapter. Composable with any workflow.</p></article>
       <article class="feature reveal"><span class="num">05</span><div class="ficon">◈</div><h3>Design-system aware</h3><p>Iterate on live screenshots and apply decisions inside your file. Keep the result on-brand instead of “almost right”.</p></article>
       <article class="feature reveal"><span class="num">06</span><div class="ficon">◐</div><h3>Open-source core</h3><p>MIT-licensed local bridge and plugin on GitHub. Self-host the whole thing or use our $5 hosted cloud.</p></article>
@@ -130,7 +132,7 @@
     </div>
     <div class="steps-grid">
       <article class="step reveal"><span class="step-num">01</span><h3>Create account &amp; key</h3><p>Sign up free and copy your <code>fb_live_…</code> API key from the dashboard.</p><div class="step-visual mono">fb_live_••••••••••••</div></article>
-      <article class="step reveal"><span class="step-num">02</span><h3>Open the plugin</h3><p>Import our Figma manifest once, switch to Cloud mode, paste your key. Keep the plugin window open.</p><div class="step-visual toggle"><span>Local</span><b>Cloud</b></div></article>
+      <article class="step reveal"><span class="step-num">02</span><h3>Open the plugin</h3><p>Import our Figma manifest once (normal editor — <b>no Figma Dev Mode needed</b>), switch to Cloud mode, paste your key. Keep the plugin window open.</p><div class="step-visual toggle"><span>Local</span><b>Cloud</b></div></article>
       <article class="step reveal"><span class="step-num">03</span><h3>Prompt your LLM</h3><p>Add your own model key, describe the screen and watch editable frames appear in Figma.</p><div class="step-visual promptviz"><span>✦</span> “Make a clean pricing section…”</div></article>
     </div>
   </section>
@@ -139,7 +141,7 @@
     <div class="section-head reveal">
       <div class="eyebrow">Pricing</div>
       <h2>Simple monthly plans.<br/><em>Crypto only.</em></h2>
-      <p>Paid in USDC on Solana to our Phantom wallet. BYOK — LLM usage is billed by your provider separately.</p>
+      <p>No Figma Dev Mode or paid Dev Mode seat required. Paid in USDC on Solana to our Phantom wallet. BYOK — LLM usage is billed by your provider separately.</p>
     </div>
     <div id="planGrid" class="plans reveal"></div>
     <p class="fineprint reveal">No cards, no Stripe. Mainnet USDC on Solana · activate in seconds after on-chain confirmation.</p>
@@ -169,11 +171,12 @@
       <h2>Questions &amp; <em>answers.</em></h2>
     </div>
     <div class="faq reveal">
-      <details open><summary>What is Figma Bridge Cloud?</summary><p>A hosted relay between your AI agent or LLM and Figma Desktop. The plugin executes real Figma Plugin API commands, so you get editable frames, auto-layout and text styles instead of a flat mockup image.</p></details>
+      <details open><summary>Do I need Figma Dev Mode?</summary><p><b>No.</b> Figma Bridge works with the normal Figma editor — you do <b>not</b> need a Dev Mode seat or a paid Dev Mode subscription. “Plugins → Development → Import plugin from manifest…” is simply where Figma Desktop imports local/community development plugins; it is not Dev Mode.</p></details>
+      <details><summary>What is Figma Bridge Cloud?</summary><p>A hosted relay between your AI agent or LLM and Figma Desktop. The plugin executes real Figma Plugin API commands, so you get editable frames, auto-layout and text styles instead of a flat mockup image.</p></details>
       <details><summary>How is it different from Figma MCP or Figma AI?</summary><p>We are model-agnostic and two-way: use your own OpenAI, Anthropic, OpenRouter or local Ollama key, pay for the bridge instead of per-seat AI, and either use our cloud or self-host the MIT open-source core.</p></details>
       <details><summary>Do I need my own LLM API key?</summary><p>Yes — bring your own key (BYOK). The key is encrypted at rest on the server, and LLM usage is billed by your provider directly, so there is no token markup.</p></details>
       <details><summary>How much does it cost?</summary><p>Free: 100 actions/month. Starter: $5/month for 3,000 actions. Pro: $15/month for 15,000 actions. Paid plans are billed in USDC on Solana to our Phantom wallet.</p></details>
-      <details><summary>How do I connect Figma?</summary><p>Import <code>packages/plugin/manifest.json</code> in Figma Desktop (Plugins → Development → Import plugin from manifest), open Figma Bridge, switch to Cloud, paste your API key from the dashboard. Keep the plugin window open while generating.</p></details>
+      <details><summary>How do I connect Figma?</summary><p>No Figma Dev Mode required. Import <code>packages/plugin/manifest.json</code> in Figma Desktop (Plugins → Development → Import plugin from manifest — this is just Figma’s plugin import menu), open Figma Bridge, switch to Cloud, paste your API key from the dashboard. Keep the plugin window open while generating.</p></details>
       <details><summary>Is there an open-source / self-hosted version?</summary><p>Yes, the core CLI, MCP adapter and plugin are MIT-licensed on <a href="https://github.com/Toxanetoxa/figma-bridge">GitHub</a>. You can run the local bridge or self-host the cloud package.</p></details>
     </div>
   </section>

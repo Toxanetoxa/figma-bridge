@@ -5,6 +5,7 @@
 ## What it does
 
 - Hosted command relay between a Figma Desktop plugin and your LLM or agent.
+- **No Figma Dev Mode required** — works with the normal Figma editor, no Dev Mode seat or paid subscription. “Plugins → Development → Import plugin from manifest” is just Figma’s local plugin import menu.
 - Bring your own OpenAI-compatible LLM key (OpenAI, Anthropic via compatible gateway, OpenRouter, local Ollama). Keys are encrypted at rest on the server.
 - Generates Figma Plugin API JavaScript that executes inside the currently open Figma file: real frames, auto-layout, text, fills — not flat images.
 - Saves screenshots and returns results in a web dashboard.
@@ -22,7 +23,7 @@
 ## Quick start
 
 1. Create an account at https://figma-bridge-cloud-app.fly.dev/ and create an API key (`fb_live_...`).
-2. In Figma Desktop: Plugins → Development → Import plugin from manifest → select `packages/plugin/manifest.json` from https://github.com/Toxanetoxa/figma-bridge.
+2. In Figma Desktop: Plugins → Development → Import plugin from manifest → select `packages/plugin/manifest.json` from https://github.com/Toxanetoxa/figma-bridge. No Figma Dev Mode required.
 3. Open the Figma Bridge plugin, choose "Cloud", set URL `https://figma-bridge-cloud-app.fly.dev` and paste the API key.
 4. In the dashboard add LLM config: base URL (e.g. https://api.openai.com/v1), model (e.g. gpt-4o-mini), API key.
 5. Type a prompt in "Generate in Figma". Keep the plugin window open.
